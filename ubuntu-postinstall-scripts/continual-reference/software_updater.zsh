@@ -22,7 +22,6 @@ zinit self-update
 zinit update --all
 
 hermes update --yes
-agy update
 
 fwupdmgr refresh --force && fwupdmgr update -y
 sudo journalctl --vacuum-time=7d

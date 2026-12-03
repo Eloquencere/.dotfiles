@@ -41,6 +41,20 @@
   - [ ] Setup VSCode (GitHub account)
   - [ ] Hermes: some tools aren't setup properly, make it locate & fix any issues
     $ hermes doctor --fix
+  - [ ] Opencode (need tailscale on mobile)
+    $ sudo tailscale up
+    $ sudo tailscale set --operator=$USER
+    $ sudo ufw status verbose
+    $ sudo ufw allow in on tailscale0
+    $ opencode service set remote false
+    $ opencode service set hostname "$(tailscale ip -4)"
+    $ opencode service start
+    $ opencode pair
+    $ ## To stop everything ##
+    $ opencode service stop
+    $ opencode service unset hostname
+    $ sudo tailscale down
+    $ sudo systemctl disable --now tailscaled
   - [ ] Zotero - Go, Edit -> Settings -> Advanced
     - Set the data dir to ~/Documents/Zotero
     - Allow other applications to communicate with Zotero

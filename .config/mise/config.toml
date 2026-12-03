@@ -1,5 +1,7 @@
 [settings]
 experimental = true
+minimum_release_age = "0h"
+age.strict = false
 cargo.binstall = true
 cargo.binstall_quickinstall = true
 
@@ -17,24 +19,25 @@ cargo.binstall_quickinstall = true
 "core:python" = "latest"
 "aqua:astral-sh/uv" = "latest"
 "conda:sqlite" = "latest"
-"packslip:github.com/jdx/usage" = "latest" # tab completion (for mise, best handled by mise)
-"yazi" = "latest"
 
 # Tools
 "aqua:typst/typst" = "latest"
 "cargo:hayagriva" = { version = "latest", features = ["cli"] }
 
+"packslip:github.com/jdx/usage" = "latest" # tab completion (for mise, best handled by mise)
+"aqua:sxyazi/yazi" = "latest"
 "aqua:zellij-org/zellij" = "latest"
 "aqua:fastfetch-cli/fastfetch" = "latest"
 "aqua:aristocratos/btop" = "latest"
 
+"aqua:google-antigravity/antigravity-cli" = "latest"
 "npm:@github/copilot" = "latest"
 "npm:cline" = "latest"
+"npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }
 "npm:@kilocode/cli" = "latest"
-"npm:opencode-ai" = { version = "latest", allow_builds = ["opencode-ai"] }
 "npm:freebuff" = { version = "latest", trust_policy_excludes = ["freebuff@>=0.0.98"] }
 
-"pipx:wavedrom" = "latest"
+"npm:wavedrom-cli" = "latest"
 # "pipx:fusesoc" = "latest"
 # "pipx:jupyterlab" = "latest"
 

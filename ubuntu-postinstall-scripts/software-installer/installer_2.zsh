@@ -119,11 +119,6 @@ sudo nala install -y libportaudio2
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --skip-setup
 hermes pm install --extra voice
 
-# Antigravity CLI
-curl -fsSL https://antigravity.google/cli/install.sh | bash
-# agy
-# head -n -4 ~/.dotfiles/.zprofile > temp.txt && mv -f temp.txt ~/.dotfiles/.zprofile
-
 BLOAT_SNAP=(
     "thunderbird" "firefox"
 )
