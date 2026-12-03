@@ -46,6 +46,12 @@ printf '%s\n' \
 sudo nala install --update -y docker-ce docker-ce-cli containerd.io docker-compose-plugin freerdp3-x11
 sudo usermod -aG docker $USER
 
+curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/resolute.noarmor.gpg \
+  | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg >/dev/null
+curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/resolute.tailscale-keyring.list \
+  | sudo tee /etc/apt/sources.list.d/tailscale.list
+sudo nala install --update -y tailscale
+
 # VSCode
 curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/microsoft.gpg
 printf '%s\n' \

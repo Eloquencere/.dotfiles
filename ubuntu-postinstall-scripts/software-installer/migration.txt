@@ -7,6 +7,7 @@
   - [ ] Pika paths (initiate sync)
     - ~/{Desktop,Documents,Pictures,Projects}
     - $ZDOTDIR/personal
+    - Exclude ~/{Desktop/Lappy}
   - [ ] Manual paths
     - ~/{Downloads,Transfers,Videos}
     - Hermes: memories/,skills/,terminal-sessions/,sessions/,config.yaml,.env

@@ -8,9 +8,8 @@ setopt interactive_comments
 
 source "$ZINIT_HOME/zinit.zsh"
 
-ZINIT[ZCOMPDUMP_PATH]="$XDG_CACHE_HOME/zinit/.zcompdump"
-
 fpath+=$ZDOTDIR/completion
+ZINIT[ZCOMPDUMP_PATH]="$XDG_CACHE_HOME/zinit/.zcompdump"
 zinit wait lucid compile nocd atinit"
     [[ -r ${ZINIT[ZCOMPDUMP_PATH]} ]] && compinit -C -d "$ZINIT[ZCOMPDUMP_PATH]" || { zicompinit; zicdreplay; }
     _comps[delta]=_files

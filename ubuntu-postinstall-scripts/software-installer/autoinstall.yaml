@@ -104,6 +104,7 @@ autoinstall:
     - libnss3-tools # certificate validation tools
     - libfuse2t64 # To run appimages
     - default-jre # To run .jar files
+    - python3-nautilus
     - zsh
     - curl # WARN: isn't this auto installed?
     - git  # WARN: Same here

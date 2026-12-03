@@ -61,7 +61,7 @@ symbol = "\ue0a0"
 [git_status]
 style = "fg:orangegit"
 format = '([\[$all_status$ahead_behind\]]($style))'
-stashed = "[$](fg:stashed) "
+stashed = '[\$](fg:stashed)'
 
 [fill]
 style = 'fg:fill'
