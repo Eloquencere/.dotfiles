@@ -105,6 +105,7 @@ autoinstall:
     - libfuse2t64 # To run appimages
     - default-jre # To run .jar files
     - python3-nautilus
+    - jq
     - zsh
     - curl # WARN: isn't this auto installed?
     - git  # WARN: Same here

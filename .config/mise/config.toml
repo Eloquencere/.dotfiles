@@ -32,9 +32,10 @@ cargo.binstall_quickinstall = true
 
 "aqua:google-antigravity/antigravity-cli" = "latest"
 "npm:@github/copilot" = "latest"
-"npm:cline" = "latest"
+
 "npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }
 "npm:@kilocode/cli" = "latest"
+"npm:cline" = "latest"
 "npm:freebuff" = { version = "latest", trust_policy_excludes = ["freebuff@>=0.0.98"] }
 
 "npm:wavedrom-cli" = "latest"

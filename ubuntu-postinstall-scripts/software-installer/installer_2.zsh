@@ -107,17 +107,12 @@ if [[ $user_choice =~ ^[Yy]$ ]]; then
 fi
 
 # Speech to Text
-sudo nala install -y libgirepository-2.0-dev libvulkan-dev glslc vulkan-tools
-pkg-config --cflags --libs girepository-2.0
-curl -fsSL \
-  https://raw.githubusercontent.com/jatinkrmalik/vocalinux/main/install.sh \
-  -o /tmp/vl.sh && \
-bash /tmp/vl.sh --interactive
+sudo nala install -y vulkan-tools
+curl -fsSL https://anoma.ly/hex/install-linux.sh | sh
+hex
 
 # Hermes
-sudo nala install -y libportaudio2
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --skip-setup
-hermes pm install --extra voice
 
 BLOAT_SNAP=(
     "thunderbird" "firefox"
