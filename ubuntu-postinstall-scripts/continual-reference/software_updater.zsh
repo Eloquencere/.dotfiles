@@ -17,22 +17,16 @@ cd -
 
 mise upgrade && mise cache clear && mise prune -y
 pip install --upgrade pip && pip cache purge
-
-zinit self-update
-zinit update --all
+zinit self-update && zinit update --all
 
 hermes update --yes
+hex check-for-updates
 
 fwupdmgr refresh --force && fwupdmgr update -y
 sudo journalctl --vacuum-time=7d
 
 echo "Update Lazy plugins & Mason, restart your machine"
 
-# # Vocalinux (official installer; rebuilds whisper.cpp with Vulkan for GPU)
-# curl -fsSL https://raw.githubusercontent.com/VocaHQ/vocalinux/main/install.sh \
-#   -o /tmp/vocalinux-update.sh && \
-# bash /tmp/vocalinux-update.sh --auto
-# rm -f /tmp/vocalinux-update.sh
 
 # # Update nix pkg manager (Manually)
 # sudo $(which nix-env) --install --file '<nixpkgs>' --attr nix -I nixpkgs=channel:nixpkgs-unstable
@@ -56,7 +50,4 @@ echo "Update Lazy plugins & Mason, restart your machine"
 # # Run manually
 # uv cache prune
 # ./fetch-oss-cad-suite.sh
-
-# # Not installed
-# sudo auto-cpufreq --update
 

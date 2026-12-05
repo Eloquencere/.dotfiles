@@ -7,6 +7,8 @@ sudo -v
 
 echo "Welcome to the *Ubuntu 26.04 LTS* installer :)"
 
+install -d -m 755 ~/.config/autostart ~/.config/systemd/user
+
 gsettings set org.gnome.settings-daemon.plugins.power idle-dim false
 gsettings set org.gnome.desktop.session idle-delay 0
 gsettings set org.gnome.desktop.background picture-uri-dark "file://$HOME/.dotfiles/wallpapers/Noble-Numbat-Mascot.jpeg"
@@ -46,12 +48,6 @@ printf '%s\n' \
 sudo nala install --update -y docker-ce docker-ce-cli containerd.io docker-compose-plugin freerdp3-x11
 sudo usermod -aG docker $USER
 
-curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/resolute.noarmor.gpg \
-  | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg >/dev/null
-curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/resolute.tailscale-keyring.list \
-  | sudo tee /etc/apt/sources.list.d/tailscale.list
-sudo nala install --update -y tailscale
-
 # VSCode
 curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/microsoft.gpg
 printf '%s\n' \
@@ -78,6 +74,9 @@ sudo nala install --update -y onlyoffice-desktopeditors
 # Zotero
 curl -sL https://raw.githubusercontent.com/retorquere/zotero-pkg/master/install.sh | sudo bash
 sudo nala install --update -y zotero
+
+# Tailscale
+curl -fsSL https://tailscale.com/install.sh | sh
 
 # Mise
 sudo add-apt-repository -y ppa:jdxcode/mise
