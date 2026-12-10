@@ -7,42 +7,57 @@ cargo.binstall_quickinstall = true
 
 
 [tools]
+# Package manager
 "aqua:cargo-bins/cargo-binstall" = "latest"
-# Languages
+
+# Coding Languages
+# core:clang = "latest"
+# core:conan = "latest"
 "core:rust" = "latest"
-# clang = "latest"
-# conan = "latest"
 "core:go" = "latest"
-"core:node" = "lts"
-# deno = "latest"
-# julia = "latest"
 "core:python" = "latest"
 "aqua:astral-sh/uv" = "latest"
+"core:node" = "lts"
+# core:bun = "latest"
+# core:julia = "latest"
 "conda:sqlite" = "latest"
 
-# Tools
+# Documentation
 "aqua:typst/typst" = "latest"
 "cargo:hayagriva" = { version = "latest", features = ["cli"] }
+"npm:wavedrom-cli" = "latest"
+# "pipx:fusesoc" = "latest"
 
+# CLI tools
 "packslip:github.com/jdx/usage" = "latest" # tab completion (for mise, best handled by mise)
-"aqua:sxyazi/yazi" = "latest"
 "aqua:zellij-org/zellij" = "latest"
 "aqua:fastfetch-cli/fastfetch" = "latest"
 "aqua:aristocratos/btop" = "latest"
+"aqua:sxyazi/yazi" = "latest"
 
+# Agentic CLI tools
 "aqua:google-antigravity/antigravity-cli" = "latest"
 "npm:@github/copilot" = "latest"
-
 "npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }
 "npm:@kilocode/cli" = "latest"
 "npm:cline" = "latest"
 "npm:freebuff" = { version = "latest", trust_policy_excludes = ["freebuff@>=0.0.98"] }
 
-"npm:wavedrom-cli" = "latest"
-# "pipx:fusesoc" = "latest"
-# "pipx:jupyterlab" = "latest"
 
-# Cargo Stuff
+# USEFUL_PIP_PKGS=(
+#     "pyslang" # code generation
+#     "cocotb" "cocotb-bus" "cocotb-coverage" "cocotb-test" "cocotb-vivado" "pyuvm"
+#     "icecream" "loguru" # for debugging
+#     "colorama" "pyfiglet" # presentation
+#     "dash" "plotly" "seaborn" # data representation and calculation
+#     "fireducks" "xarray" "openpyxl" "polars"
+#     "numpy" "scipy" "pillow"
+#     "Cython" "numba" "taichi"
+#     "parse" "pendulum" "pydantic" "ruff" "mypy" "pyglet"
+#     "keras" "scikit-learn" "torch" # AI/ML
+# )
+
+# Rust Enhancements
 "cargo:sccache" = "latest"
 "cargo:bacon" = "latest"
 "cargo:cargo-expand" = "latest"
@@ -51,7 +66,6 @@ cargo.binstall_quickinstall = true
 # # Profiling
 # "cargo:cargo-bloat" = "latest"
 # "cargo:cargo-flamegraph" = "latest"
-
 # "cargo:irust" = "latest"
 # "cargo:cargo-generate" = "latest"
 # "cargo:cargo-nextest" = "latest"
@@ -97,6 +111,7 @@ cargo.binstall_quickinstall = true
 # owo-colors          # terminal color, zero-alloc
 # comfy-table         # terminal tables
 # ratatui             # full TUI
+# opentui
 #
 # # data
 # rusqlite            # SQLite; sync, `bundled` = 10 deps
@@ -141,20 +156,4 @@ cargo.binstall_quickinstall = true
 # # considered, not added
 # charming            # ECharts HTML; PNG/SVG needs deno_core
 # plotly              # interactive HTML; static needs chromedriver
-
-# # Verification
-# pip install pyslang
-# pip install cocotb cocotb-bus cocotb-coverage cocotb-test cocotb-vivado pyuvm
-
-# Pip stuff
-# USEFUL_PIP_PKGS=(
-#     "icecream" "loguru" # for debugging
-#     "colorama" "pyfiglet" # presentation
-#     "dash" "plotly" "seaborn" "mysql-connector-python" # data representation and calculation
-#     "fireducks" "xarray" "openpyxl"
-#     "numpy" "scipy" "pillow"
-#     "Cython" "numba" "taichi"
-#     "parse" "pendulum" "pydantic" "ruff" "mypy" "pyglet"
-#     "keras" "scikit-learn" "torch" # AI/ML
-# )
 

@@ -7,5 +7,38 @@
   "permissions": [
     { "action": "shell", "resource": "git push *", "effect": "deny" },
     { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
-  ]
+  ],
+  "mcp": {
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "browse",
+          "mcp"
+        ],
+        "cwd": "{env:HOME}",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      },
+      "firecrawl": {
+        "type": "remote",
+        "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+      },
+      "obsidian": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "--from",
+          "git+https://github.com/Vasallo94/obsidian-mcp-server.git",
+          "obsidian-mcp-server"
+        ],
+        "environment": {
+          "OBSIDIAN_VAULT_PATH": "{env:HOME}/Documents/Obsidian",
+          "PATH": "{env:PATH}:{env:HOME}/.local/share/mise/shims"
+        }
+      }
+    }
+  }
 }
