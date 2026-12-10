@@ -41,7 +41,6 @@
     # Nerd Fonts for terminal icons (Starship, etc.)
     fonts.fontconfig.enable = true;
 
-    # Move this to installer script
     systemd.user.services.kanata = {
         Unit = {
             Description = "Kanata keyboard remapper";
@@ -51,6 +50,23 @@
             ExecStart = "${pkgs.kanata}/bin/kanata --cfg %h/.config/kanata/config.kbd";
             Restart = "on-failure";
             RestartSec = "2s";
+        };
+        Install = {
+            WantedBy = [ "default.target" ];
+        };
+    };
+
+    # opencode doesn't start server after boot
+    systemd.user.services.opencode = {
+        Unit = {
+            Description = "opencode background server";
+            StartLimitIntervalSec = 0;
+        };
+        Service = {
+            Type = "simple";
+            ExecStart = "%h/.local/share/mise/shims/opencode serve --service";
+            Restart = "on-failure";
+            RestartSec = "5s";
         };
         Install = {
             WantedBy = [ "default.target" ];

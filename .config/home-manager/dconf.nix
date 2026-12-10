@@ -248,7 +248,7 @@ in
                     "be.alexandervanhee.gradia.desktop"
                     "org.gnome.Papers.desktop"
                     "org.gnome.Loupe.desktop"
-                    "vocalinux.desktop"
+                    "anomaly.hex.desktop"
                 ];
             };
             "org/gnome/desktop/app-folders/folders/project-management" = {
