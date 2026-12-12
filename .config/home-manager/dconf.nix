@@ -258,6 +258,7 @@ in
                     "org.jitsi.jitsi-meet.desktop"
                     "com.rustdesk.RustDesk.desktop"
                     "ai.elementlabs.lmstudio.desktop"
+                    "com.nousresearch.hermes.desktop"
                     "signal-desktop.desktop"
                 ];
             };
@@ -298,7 +299,7 @@ in
                 apps = [
                     "steam.desktop"
                     "com.heroicgameslauncher.hgl.desktop"
-                    "io.github.ryubing.Ryujinx.desktop"
+                    "app.ryujinx.Ryujinx.desktop"
                     "com.discordapp.Discord.desktop"
                     "org.gnome.Crosswords.desktop"
                     "org.gnome.Chess.desktop"

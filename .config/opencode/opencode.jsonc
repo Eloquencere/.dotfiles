@@ -13,7 +13,7 @@
       "browse": {
         "type": "local",
         "command": [
-          "browse",
+          "{env:HOME}/.local/bin/browse",
           "mcp"
         ],
         "cwd": "{env:HOME}",
@@ -29,14 +29,13 @@
       "obsidian": {
         "type": "local",
         "command": [
-          "uvx",
+          "{env:HOME}/.local/share/mise/shims/uvx",
           "--from",
           "git+https://github.com/Vasallo94/obsidian-mcp-server.git",
           "obsidian-mcp-server"
         ],
         "environment": {
           "OBSIDIAN_VAULT_PATH": "{env:HOME}/Documents/Obsidian",
-          "PATH": "{env:PATH}:{env:HOME}/.local/share/mise/shims"
         }
       }
     }
