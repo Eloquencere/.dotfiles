@@ -34,14 +34,13 @@ cargo.binstall_quickinstall = true
 "aqua:fastfetch-cli/fastfetch" = "latest"
 "aqua:aristocratos/btop" = "latest"
 "aqua:sxyazi/yazi" = "latest"
-
-# Agentic CLI tools
-"aqua:google-antigravity/antigravity-cli" = "latest"
-"npm:@github/copilot" = "latest"
+# Agentic AI
+"npm:cline" = "latest"
 "npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }
 "npm:@kilocode/cli" = "latest"
-"npm:cline" = "latest"
 "npm:freebuff" = { version = "latest", trust_policy_excludes = ["freebuff@>=0.0.98"] }
+"npm:@github/copilot" = "latest"
+"aqua:google-antigravity/antigravity-cli" = "latest"
 
 
 # USEFUL_PIP_PKGS=(
@@ -156,4 +155,3 @@ cargo.binstall_quickinstall = true
 # # considered, not added
 # charming            # ECharts HTML; PNG/SVG needs deno_core
 # plotly              # interactive HTML; static needs chromedriver
-
