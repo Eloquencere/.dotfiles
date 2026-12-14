@@ -10,7 +10,7 @@ cargo.binstall_quickinstall = true
 # Package manager
 "aqua:cargo-bins/cargo-binstall" = "latest"
 
-# Coding Languages
+### Coding Languages
 # core:clang = "latest"
 # core:conan = "latest"
 "core:rust" = "latest"
@@ -41,20 +41,7 @@ cargo.binstall_quickinstall = true
 "npm:freebuff" = { version = "latest", trust_policy_excludes = ["freebuff@>=0.0.98"] }
 "npm:@github/copilot" = "latest"
 "aqua:google-antigravity/antigravity-cli" = "latest"
-
-
-# USEFUL_PIP_PKGS=(
-#     "pyslang" # code generation
-#     "cocotb" "cocotb-bus" "cocotb-coverage" "cocotb-test" "cocotb-vivado" "pyuvm"
-#     "icecream" "loguru" # for debugging
-#     "colorama" "pyfiglet" # presentation
-#     "dash" "plotly" "seaborn" # data representation and calculation
-#     "fireducks" "xarray" "openpyxl" "polars"
-#     "numpy" "scipy" "pillow"
-#     "Cython" "numba" "taichi"
-#     "parse" "pendulum" "pydantic" "ruff" "mypy" "pyglet"
-#     "keras" "scikit-learn" "torch" # AI/ML
-# )
+"npm:@openai/codex" = "latest"
 
 # Rust Enhancements
 "cargo:sccache" = "latest"
@@ -71,6 +58,32 @@ cargo.binstall_quickinstall = true
 # "cargo:cargo-dist" = "latest"
 # "cargo:cargo-inspect" = "latest" # educational
 
+
+[env]
+RUSTC_WRAPPER = "sccache"
+RUSTUP_HOME = "${XDG_DATA_HOME:-$HOME/.local/share}/rust/rustup"
+CARGO_HOME = "${XDG_DATA_HOME:-$HOME/.local/share}/rust/cargo"
+NPM_CONFIG_CACHE = "${XDG_CACHE_HOME:-$HOME/.cache}/npm"
+CLINE_DIR = "${XDG_DATA_HOME:-$HOME/.local/share}/cline"
+COPILOT_HOME = "${XDG_DATA_HOME:-$HOME/.local/share}/copilot"
+GEMINI_HOME = "${XDG_DATA_HOME:-$HOME/.local/share}/gemini"
+CODEX_HOME = "${XDG_DATA_HOME:-$HOME/.local/share}/codex"
+# CONAN_HOME = "${XDG_DATA_HOME:-$HOME/.local/share}/conan"
+# PI_CODING_AGENT_DIR = "${XDG_DATA_HOME:-$HOME/.local/share}/pi-agent"
+
+
+# USEFUL_PIP_PKGS=(
+#     "pyslang" # code generation
+#     "cocotb" "cocotb-bus" "cocotb-coverage" "cocotb-test" "cocotb-vivado" "pyuvm"
+#     "icecream" "loguru" # for debugging
+#     "colorama" "pyfiglet" # presentation
+#     "dash" "plotly" "seaborn" # data representation and calculation
+#     "fireducks" "xarray" "openpyxl" "polars"
+#     "numpy" "scipy" "pillow"
+#     "Cython" "numba" "taichi"
+#     "parse" "pendulum" "pydantic" "ruff" "mypy" "pyglet"
+#     "keras" "scikit-learn" "torch" # AI/ML
+# )
 # rustup component add miri # unavailable in stable
 # # Useful rust crates, refs - https://www.namtao.com/rust/
 # # everyday
@@ -155,3 +168,4 @@ cargo.binstall_quickinstall = true
 # # considered, not added
 # charming            # ECharts HTML; PNG/SVG needs deno_core
 # plotly              # interactive HTML; static needs chromedriver
+
