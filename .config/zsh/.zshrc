@@ -6,6 +6,17 @@ setopt no_flow_control
 setopt hist_ignore_all_dups
 setopt interactive_comments
 
+if [[ ! -d $ZINIT_HOME ]]; then
+    git clone https://github.com/zdharma-continuum/zinit.git $ZINIT_HOME
+fi
+
+autoload -Uz compinit
+if [[ -r "$XDG_CACHE_HOME/zinit/.zcompdump" ]]; then
+    compinit -C -d "$XDG_CACHE_HOME/zinit/.zcompdump"
+else
+    compinit -d "$XDG_CACHE_HOME/zinit/.zcompdump"
+fi
+
 source "$ZINIT_HOME/zinit.zsh"
 
 fpath+=$ZDOTDIR/completion

@@ -12,6 +12,9 @@
     "scrollbar": false,
     "thinking": "hide"
   },
+  "tabs": {
+    "mode": "off"
+  },
   "cursor": {
     "style": "block",
     "blinking": false

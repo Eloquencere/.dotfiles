@@ -1,6 +1,6 @@
 #!/bin/zsh
 
-# NOTE: Create a .zshenv
+# NOTE: Set hermes_home to $ZDG_DATA_HOME like the rest (before running)
 
 cd "$(dirname "${(%):-%x}")" # change to script location
 sudo -v
