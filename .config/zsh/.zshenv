@@ -12,7 +12,6 @@ export TOOLS_HOME="$HOME/Tools"
 
 export EDITOR="nvim"
 export FZF_DEFAULT_OPTS="--ansi"
-export HERMES_HOME="$HOME/.hermes"
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 export LEDGER_FILE="$HOME/Documents/Obsidian/Finances/finances.journal"
 

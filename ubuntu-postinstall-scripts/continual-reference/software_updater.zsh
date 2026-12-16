@@ -23,11 +23,12 @@ zsh -f -c 'zcompile ~/.cache/zinit/.zcompdump'
 hermes update --yes
 hex check-for-updates
 
-fwupdmgr refresh --force && fwupdmgr update -y
 sudo journalctl --vacuum-time=7d
 
 echo "Update Lazy plugins & Mason, restart your machine"
 
+
+# fwupdmgr refresh --force && fwupdmgr update -y
 
 # # Update nix pkg manager (Manually)
 # sudo $(which nix-env) --install --file '<nixpkgs>' --attr nix -I nixpkgs=channel:nixpkgs-unstable
