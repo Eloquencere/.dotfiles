@@ -40,8 +40,8 @@ cargo.binstall_quickinstall = true
 "npm:@kilocode/cli" = "latest"
 "npm:freebuff" = { version = "latest", trust_policy_excludes = ["freebuff@>=0.0.98"] }
 "npm:@github/copilot" = "latest"
-"aqua:google-antigravity/antigravity-cli" = "latest"
 "npm:@openai/codex" = "latest"
+"aqua:google-antigravity/antigravity-cli" = "latest"
 
 # Rust Enhancements
 "cargo:sccache" = "latest"
