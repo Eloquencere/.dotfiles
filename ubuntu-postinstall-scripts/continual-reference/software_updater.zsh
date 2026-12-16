@@ -18,6 +18,7 @@ cd -
 mise upgrade && mise cache clear && mise prune -y
 pip install --upgrade pip && pip cache purge
 zinit self-update && zinit update --all
+zsh -f -c 'zcompile ~/.cache/zinit/.zcompdump'
 
 hermes update --yes
 hex check-for-updates

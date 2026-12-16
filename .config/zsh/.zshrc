@@ -51,23 +51,9 @@ zstyle ':fzf-tab:complete:*:*' fzf-preview '[[ -d $realpath ]] && eza --all --on
 
 function __lazy_shell_tools {
     eval "$(starship init zsh)"; prompt_starship_precmd
-
-    # os_info shells out to lsb_release (~16ms) on every repaint, and the symbol
-    # never changes for a given machine. Compute it once; starship.toml renders
-    # it through the env_var module rather than re-running the os module.
-    export STARSHIP_OS_ICON="$(starship module os 2>/dev/null)"
-
-    typeset -g _starship_prompt_tmpl=$PROMPT _starship_rprompt_tmpl=$RPROMPT
-    __prompt_starship_render() {
-        PROMPT="${(e)_starship_prompt_tmpl}"
-        RPROMPT="${(e)_starship_rprompt_tmpl}"
-    }
-    add-zsh-hook precmd __prompt_starship_render
-
     eval "$(atuin init zsh --disable-ctrl-r --disable-up-arrow)"
     eval "$(zoxide init --cmd cd zsh)"
     eval "$(mise activate zsh)"
-    __prompt_starship_render
     add-zsh-hook -d precmd __lazy_shell_tools
 }
 add-zsh-hook precmd __lazy_shell_tools

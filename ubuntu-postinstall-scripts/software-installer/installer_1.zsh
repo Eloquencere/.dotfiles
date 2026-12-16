@@ -7,7 +7,7 @@ sudo -v
 
 echo "Welcome to the *Ubuntu 26.04 LTS* installer :)"
 
-install -d -m 755 ~/.config/autostart ~/.config/systemd/user
+install -d -m 755 ~/.config/autostart ~/.config/systemd/user ~/.config/environment.d
 
 gsettings set org.gnome.settings-daemon.plugins.power idle-dim false
 gsettings set org.gnome.desktop.session idle-delay 0
