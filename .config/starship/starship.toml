@@ -6,7 +6,7 @@ $git_branch$git_status$docker_context\
 $fill\
 $status$cmd_duration$jobs\
 $shell\
-$env_var\
+$os\
 $line_break\
 [╰╴](fg:directory)\
 [$character]($style)\
@@ -85,23 +85,15 @@ symbol = "\ueb7b"
 symbol_threshold = 1
 number_threshold = 2
 
-# Customization and activation of some modules:
-# Listed in the order of their position in the module rows above
 [os]
 format = "$symbol"
-disabled = false # the os module ships disabled, so this line is required
+disabled = false
 
 [os.symbols]
 Windows = "\uf17a " # nf-fa-windows (Win10/11)
 Macos = "\uf302 "   # nf-fa-apple
 Ubuntu = "[‹](fg:ubuntu)[\uebc9](fg:ubuntu) "
 Linux = "\uf17c "   # nf-fa-linux — also what WSL reports, there is no separate WSL key
-
-# Rendered from a variable computed once per shell (see .zshrc) instead of from
-# the os module: os_info shells out to lsb_release, ~16ms on every repaint.
-[env_var.STARSHIP_OS_ICON]
-variable = 'STARSHIP_OS_ICON'
-format = '$env_value'
 
 [username]
 format = "[\ueab6 ](fg:user bold)[$user]($style)[ ]()"
