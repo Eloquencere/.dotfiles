@@ -28,6 +28,7 @@
       },
       "obsidian": {
         "type": "local",
+        "protocol": "2026-07-28",
         "command": [
           "{env:HOME}/.local/share/mise/shims/uvx",
           "--from",

@@ -139,6 +139,9 @@ in
                 workspaces-in-app-grid = true;
             };
 
+            "org/gnome/shell/extensions/blur-my-shell/appfolder" = {
+                style-dialogs = 2;
+            };
             "org/gnome/shell/extensions/blur-my-shell/dash-to-dock" = {
                 blur = false;
             };
