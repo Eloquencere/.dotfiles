@@ -26,20 +26,9 @@ if [[ -z $ZSH_EXECUTION_STRING ]]; then
     FAST_HIGHLIGHT_STYLES[comment]='fg=245'
     zinit lucid compile light-mode for zdharma-continuum/fast-syntax-highlighting
 
-    # fzf tab
-    # Restore syntax colors after fzf-tab exits (fixes command color loss on Esc)
-    __fzf_tab_after_load() {
-        typeset -g _orig_ftc=${widgets[fzf-tab-complete]#*:}
-        function _wrap_ftc() {
-            ${_orig_ftc} "$@"
-            typeset -g _ZSH_HIGHLIGHT_PRIOR_BUFFER=
-        }
-        zle -N fzf-tab-complete _wrap_ftc
-    }
-    zinit wait lucid compile light-mode atload'__fzf_tab_after_load' for Aloxaf/fzf-tab
-
     # General Plugins
     zinit wait lucid compile light-mode for \
+        Aloxaf/fzf-tab \
         jeffreytse/zsh-vi-mode \
         hlissner/zsh-autopair
 

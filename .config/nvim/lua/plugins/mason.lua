@@ -15,7 +15,7 @@ local server_map = {
     marksman          = "marksman", -- Markdown
     biome             = "biome", -- Javascript, Typescript, JSON
     ["yaml-language-server"] = "yamlls",
-    taplo             = "taplo", -- TOML
+    tombi             = "tombi", -- TOML
     mbake             = "mbake", -- makefile
     tinymist          = "tinymist",
     -- "svls", -- good, but needs a lot of config
