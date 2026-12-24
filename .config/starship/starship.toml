@@ -5,7 +5,7 @@ format = """\
 $git_branch$git_status$docker_context\
 $fill\
 $status$cmd_duration$jobs\
-$shell\
+$mise$shell\
 $os\
 $line_break\
 [╰╴](fg:directory)\
@@ -43,6 +43,7 @@ jobs = 'bright-blue'
 duration = 'yellow'
 fill = '#424242' # greydimmed
 status = 'red'
+nixshell = '#7ebae4' # Nix blue
 
 [directory]
 format = "[ \uf07c ]($style)[$read_only]($read_only_style)[$repo_root]($repo_root_style)[$path]($style)"
@@ -86,14 +87,30 @@ symbol_threshold = 1
 number_threshold = 2
 
 [os]
-format = "$symbol"
+format = "[‹](fg:bold blue)[\uf313](fg:bold blue) "
 disabled = false
 
 [os.symbols]
-Windows = "\uf17a " # nf-fa-windows (Win10/11)
-Macos = "\uf302 "   # nf-fa-apple
+Windows = "\uf17a "
+Macos = "\uf302 "
+Linux = "\uf17c "
 Ubuntu = "[‹](fg:ubuntu)[\uebc9](fg:ubuntu) "
-Linux = "\uf17c "   # nf-fa-linux — also what WSL reports, there is no separate WSL key
+NixOS = ""
+
+# One for mise — native starship [mise] module: shows when the current dir
+# holds a mise config (mise.toml / .mise.toml / .tool-versions / .mise dir).
+[mise]
+format = "[‹](fg:mise)[$symbol]($style) "
+style = 'fg:mise'
+symbol = "\U000f0b7c"
+detect_files = [
+    "mise.toml",
+    "mise.local.toml",
+    ".mise.toml",
+    ".mise.local.toml",
+    ".tool-versions",
+]
+disabled = false
 
 [username]
 format = "[\ueab6 ](fg:user bold)[$user]($style)[ ]()"

@@ -11,7 +11,6 @@
     ];
 
     home.packages = with pkgs; [
-        kanata
         nerd-fonts.ubuntu-sans
         xdotool
         starship unstable.atuin zoxide
@@ -31,7 +30,7 @@
 
         # # optional
         # lazydocker
-        # jq jqp yq
+        # jqp yq
         # scriptisto hyperfine
         # presenterm
         # carapace # needs to mature a lot
