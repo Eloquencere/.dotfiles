@@ -87,7 +87,7 @@ symbol_threshold = 1
 number_threshold = 2
 
 [os]
-format = "[‹](fg:bold blue)[\uf313](fg:bold blue) "
+format = "$symbol"
 disabled = false
 
 [os.symbols]
@@ -95,7 +95,7 @@ Windows = "\uf17a "
 Macos = "\uf302 "
 Linux = "\uf17c "
 Ubuntu = "[‹](fg:ubuntu)[\uebc9](fg:ubuntu) "
-NixOS = ""
+NixOS = "[‹](fg:bold blue)[\uf313](fg:bold blue) "
 
 # One for mise — native starship [mise] module: shows when the current dir
 # holds a mise config (mise.toml / .mise.toml / .tool-versions / .mise dir).
