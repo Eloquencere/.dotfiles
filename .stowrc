@@ -1,6 +1,7 @@
 --ignore=layout.kdl
 --ignore=wallpapers
 --ignore=^ubuntu-postinstall-scripts$
+--ignore=^nixos$
 --ignore=^\.archives$
 --ignore=^\.git$
 --ignore=^\.gitignore$
