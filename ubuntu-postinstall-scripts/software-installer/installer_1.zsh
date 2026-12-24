@@ -15,7 +15,7 @@ gsettings set org.gnome.desktop.background picture-uri-dark "file://$HOME/.dotfi
 gsettings set org.gnome.desktop.background picture-options 'zoom'
 
 sudo nala full-upgrade -y
-cd ~/.dotfiles/ && stow . && cd -
+cd ~/.dotfiles/ && stow -v . && cd -
 
 # Browser
 name='brave-browser'

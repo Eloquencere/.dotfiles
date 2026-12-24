@@ -8,7 +8,7 @@
 # Boot is fast & everything is customizable, best for gaming
 # config.nix is the best way to go about stuff
 
-{ config, pkgs, lib, ... }:
+{ inputs, config, pkgs, lib, ... }:
 let
   wallpaper = "file://${pkgs.nixos-artwork.wallpapers.catppuccin-macchiato}/share/backgrounds/nixos/nixos-wallpaper-catppuccin-macchiato.png";
   app-grid-icon = pkgs.linkFarm "nixos-app-grid-icon" [{
@@ -21,13 +21,12 @@ in
 
   system = {
     stateVersion = "26.11";
-    # autoUpgrade = {
-    #   enable = true;
-    #   flake = inputs.self.outPath;
-    #   flags = [ "--update-input" "nixpkgs" "-L" ];
-    #   dates = "09:00";
-    #   randomizedDelaySec = "45min";
-    # };
+    autoUpgrade = {
+      enable = true;
+      dates = "weekly";
+      flake = inputs.self.outPath;
+      flags = [ "--update-input" "nixpkgs" "-L" ];
+    };
   };
   nix = {
     settings = {
@@ -176,17 +175,20 @@ in
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILAZft34kIana0ISEe6V6MRkiDUCqIH2ckKveMXyF2ZH eloquencer@host-nixos-vm"
     ];
   };
-  xdg.directories.enable = true;
 
   fonts = {
     packages = with pkgs; [ ubuntu-sans-mono nerd-fonts.ubuntu-sans ];
   };
   programs.nix-ld = {
-    enable = false;
-    libraries = with pkgs; [];
+    enable = true;
+    libraries = with pkgs; [ libxkbcommon libX11 libXi libXtst ];
   };
 
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+    histFile = "/dev/null";
+  };
   environment.sessionVariables.ZDOTDIR = "$XDG_CONFIG_HOME/zsh";
   programs.neovim = {
     enable = true;
@@ -232,6 +234,7 @@ in
     };
   };
   environment.systemPackages = with pkgs; [
+    python3
     pkg-config gnumake gcc gdb valgrind strace
     yaru-theme wl-clipboard
     mission-center vlc
@@ -239,8 +242,8 @@ in
     gnomeExtensions.desktop-icons-ng-ding gnomeExtensions.bluetooth-battery-meter
     gnomeExtensions.custom-hot-corners-extended gnomeExtensions.just-perfection
     gnomeExtensions.blur-my-shell gnomeExtensions.space-bar gnomeExtensions.copyous
-    gnome-extension-manager unrar ffmpeg
-    git wget btop testdisk dos2unix trash-cli stow
+    gnome-extension-manager unrar unzip ffmpeg
+    git btop testdisk dos2unix trash-cli stow
     qalculate-gtk ghostty distrobox
     wineWow64Packages.waylandFull
   ];
@@ -248,6 +251,11 @@ in
     settings.default = [ "com.mitchellh.ghostty.desktop" ];
   };
   environment.sessionVariables = {
+    # Custom replacement for xdg.directories.enable; values intentionally have no trailing slash.
+    XDG_CONFIG_HOME = "$HOME/.config";
+    XDG_CACHE_HOME = "$HOME/.cache";
+    XDG_DATA_HOME = "$HOME/.local/share";
+    XDG_STATE_HOME = "$HOME/.local/state";
     TERMINAL = "ghostty";
     WINEPREFIX = "$XDG_DATA_HOME/wineprefixes/default";
   };
@@ -298,6 +306,7 @@ in
         
         "org/gnome/shell/extensions/ding" = {
           show-home = false;
+          show-trash = false;
           start-corner = "top-left";
         };
 
@@ -338,6 +347,7 @@ in
          show-mounts-only-mounted = true;
          multi-monitor = true;
          isolate-monitors = true;
+         show-trash = true;
        };
 
        "org/gnome/shell/extensions/Bluetooth-Battery-Meter" = {

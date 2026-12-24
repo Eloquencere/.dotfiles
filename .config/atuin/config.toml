@@ -34,6 +34,3 @@ secrets_filter = true
 # cwd_filter = [
 #   "^/very/secret/directory",
 # ]
-
-[logs]
-dir = "$XDG_STATE_HOME/atuin/logs"
