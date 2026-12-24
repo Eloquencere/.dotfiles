@@ -1,5 +1,6 @@
 [settings]
 experimental = true
+all_compile = false
 minimum_release_age = "0h"
 age.strict = false
 cargo.binstall = true
@@ -32,7 +33,6 @@ cargo.binstall_quickinstall = true
 "packslip:github.com/jdx/usage" = "latest" # tab completion (for mise, best handled by mise)
 "aqua:zellij-org/zellij" = "latest"
 "aqua:fastfetch-cli/fastfetch" = "latest"
-"aqua:aristocratos/btop" = "latest"
 "aqua:sxyazi/yazi" = "latest"
 # Agentic AI
 "npm:cline" = "latest"
@@ -47,7 +47,6 @@ cargo.binstall_quickinstall = true
 "cargo:sccache" = "latest"
 "cargo:bacon" = "latest"
 "cargo:cargo-expand" = "latest"
-"cargo:cargo-information" = "latest"
 "cargo:cargo-deny" = "latest"
 # # Profiling
 # "cargo:cargo-bloat" = "latest"

@@ -12,8 +12,6 @@ export ZINIT_HOME="$XDG_DATA_HOME/zinit/zinit.git"
 export TOOLS_HOME="$HOME/Tools"
 
 export EDITOR="nvim"
-export FZF_DEFAULT_OPTS="--ansi"
-export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 export LEDGER_FILE="$HOME/Documents/Obsidian/Finances/finances.journal"
 
 export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"

@@ -6,6 +6,13 @@
 
     news.display = "silent";
 
+    home.sessionVariables = {
+      FZF_DEFAULT_OPTS = "--ansi";
+      STARSHIP_CONFIG = "${config.xdg.configHome}/starship/starship.toml";
+      ATUIN_HOME = "${config.xdg.dataHome}/atuin";
+      ATUIN_CONFIG_DIR = "${config.xdg.configHome}/atuin";
+    };
+
     imports = [
         ./dconf.nix
     ];

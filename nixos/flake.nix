@@ -11,7 +11,7 @@
     hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
-  outputs = { nixpkgs, nixpkgs-unstable, home-manager, hermes-agent, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, hermes-agent, ... }@inputs:
   let
     system = "x86_64-linux";
 
@@ -22,6 +22,7 @@
     formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
     nixosConfigurations."dev-machine" = nixpkgs.lib.nixosSystem {
       inherit system;
+      specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager
