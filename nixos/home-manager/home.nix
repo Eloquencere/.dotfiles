@@ -3,23 +3,15 @@
   home.stateVersion = "26.11";
   news.display = "silent";
 
-  systemd.user.sessionVariables = {
-    FZF_DEFAULT_OPTS = "--ansi";
-    STARSHIP_CONFIG = "${config.xdg.configHome}/starship/starship.toml";
-    ATUIN_HOME = "${config.xdg.dataHome}/atuin";
-    ATUIN_CONFIG_DIR = "${config.xdg.configHome}/atuin";
-  };
-
-  # Ensure that everything in my ubuntu install scripts is in here
-
   imports = [
     hermes-agent.homeManagerModules.default
     ./dconf.nix
   ];
 
+  programs.hermes-agent.enable = true;
   services.hermes-agent = {
     enable = true;
-    hermesHome = "${config.xdg.dataHome}/hermes";
+    gateway.enable = true;
   };
   
   home.packages = with pkgs; [
@@ -41,6 +33,13 @@
     # carapace # needs to mature a lot
     # pandoc mprocs
   ];
+  systemd.user.sessionVariables = {
+    FZF_DEFAULT_OPTS = "--ansi";
+    STARSHIP_CONFIG = "${config.xdg.configHome}/starship/starship.toml";
+    ATUIN_HOME = "${config.xdg.dataHome}/atuin";
+    ATUIN_CONFIG_DIR = "${config.xdg.configHome}/atuin";
+    HERMES_HOME = "${config.home.homeDirectory}/.hermes";
+  };
 
   systemd.user.services.kanata = {
     Unit = {
@@ -85,118 +84,6 @@
     };
     Install.WantedBy = [ "graphical-session.target" ];
   };
-
-  # dconf.settings = {
-  #   "org/gnome/desktop/interface" = {
-  #     color-scheme = "prefer-dark";
-  #     accent-color = "blue";
-  #     gtk-theme = "Yaru-blue-dark";
-  #     icon-theme = "Yaru-blue-dark-nixos"; # Yaru-blue-dark + NixOS snowflake as app-grid button
-  #     cursor-theme = "Adwaita";
-  #     cursor-size = 36;
-  #     font-name = "Adwaita Sans 11";
-  #     document-font-name = "Adwaita Sans 12";
-  #     monospace-font-name = "Ubuntu Sans Mono 11";
-  #     clock-format = "24h";
-  #     clock-show-weekday = true;
-  #     clock-show-date = true;
-  #     clock-show-seconds = false;
-  #     enable-hot-corners = false;
-  #   };
-  #
-  #   "org/gnome/desktop/background" = {
-  #     picture-uri = "file://${wallpaper}";
-  #     picture-uri-dark = "file://${wallpaper}";
-  #     picture-options = "zoom";
-  #   };
-  #
-  #   "org/gnome/desktop/screensaver" = {
-  #     picture-uri = "file://${wallpaper}";
-  #     picture-options = "zoom";
-  #     lock-enabled = true;
-  #   };
-  #
-  #   # GNOME 49+ donation reminder (gnome-settings-daemon housekeeping plugin).
-  #   "org/gnome/settings-daemon/plugins/housekeeping" = {
-  #     donation-reminder-enabled = false;
-  #   };
-  #
-  #   # Privacy: never send usage stats or technical (crash) reports.
-  #   "org/gnome/desktop/privacy" = {
-  #     report-technical-problems = false;
-  #     send-software-usage-stats = false;
-  #   };
-  #
-  #   "org/gnome/desktop/wm/preferences" = {
-  #     button-layout = "appmenu:minimize,maximize,close";
-  #     titlebar-font = "Adwaita Sans Bold 11";
-  #     titlebar-uses-system-font = true;
-  #   };
-  #
-  #   # VM: no battery/lid — never blank or suspend the session.
-  #   "org/gnome/desktop/session" = {
-  #     idle-delay = gv.mkUint32 0;
-  #   };
-  #   "org/gnome/settings-daemon/plugins/power" = {
-  #     sleep-inactive-ac-type = "nothing";
-  #   };
-  #
-  #   "org/gnome/shell" = {
-  #     disable-user-extensions = false;
-  #     enabled-extensions = [ "dash-to-dock@micxgx.gmail.com" ];
-  #     favorite-apps = [
-  #       "org.gnome.Nautilus.desktop"
-  #       "org.gnome.Console.desktop"
-  #       "org.gnome.TextEditor.desktop"
-  #       "org.gnome.Settings.desktop"
-  #     ];
-  #   };
-  #
-  #   # One extension, set up like the host's Ubuntu dock.
-  #   "org/gnome/shell/extensions/dash-to-dock" = {
-  #     dock-position = "BOTTOM";
-  #     dock-fixed = false;
-  #     autohide = true;
-  #     intellihide = true;
-  #     intellihide-mode = "FOCUS_APPLICATION_WINDOWS";
-  #     extend-height = false;
-  #     always-center-icons = false;
-  #     dash-max-icon-size = 52;
-  #     background-opacity = gv.mkDouble 0.8;
-  #     height-fraction = gv.mkDouble 0.9;
-  #     animation-time = gv.mkDouble 0.2;
-  #     show-delay = gv.mkDouble 0.25;
-  #     hide-delay = gv.mkDouble 0.2;
-  #     click-action = "minimize-or-previews";
-  #     scroll-action = "do-nothing";
-  #     scroll-switch-workspace = true;
-  #     show-apps-always-in-the-edge = true;
-  #     show-favorites = true;
-  #     show-running = true;
-  #     show-trash = false;
-  #     show-mounts = false;
-  #     isolate-monitors = true;
-  #     isolate-locations = true;
-  #   };
-  # };
-  #
-  # # GTK apps (non-libadwaita) follow the same Yaru-blue-dark theme.
-  # gtk = {
-  #   enable = true;
-  #   gtk2.enable = false;
-  #   colorScheme = "dark";
-  #   theme.name = "Yaru-blue-dark";
-  #   iconTheme.name = "Yaru-blue-dark-nixos";
-  #   cursorTheme = {
-  #     name = "Adwaita";
-  #     size = 36;
-  #   };
-  #   font = {
-  #     name = "Adwaita Sans";
-  #     size = 11;
-  #   };
-  # };
-
   # virtio-gpu defaults to 1280x800; pin the SPICE display to 1080p60 like the
   # host screen (mutter reads this at session start).
   xdg.configFile."monitors.xml".text = ''
