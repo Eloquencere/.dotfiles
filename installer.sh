@@ -5,7 +5,7 @@
 # sudo virsh net-start default
 # sudo virsh net-autostart default
 
-distrobox create --yes --name eda-dev --image ubuntu:26.04 --additional-packages "zsh"
+distrobox create --yes --name eda-dev --image ubuntu:24.04 --additional-packages "zsh"
 distrobox enter eda-dev
 sudo apt-get update
 sudo apt-get install -y ca-certificates curl wget file lsb-release xauth

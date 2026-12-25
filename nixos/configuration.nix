@@ -182,6 +182,7 @@ in
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "libvirtd" "input" "uinput" "dialout" "video" "render" ];
     shell = pkgs.zsh;
+    linger = true; # Hermes user service starts without a login session
 
     # WARN: VM tests
     openssh.authorizedKeys.keys = [
@@ -189,8 +190,8 @@ in
     ];
   };
 
+  # xdg.directories.enable = true; # inserts an extra / at the end for all vars
   environment.sessionVariables = {
-    # xdg.directories.enable - insert an extra / at the end
     XDG_CONFIG_HOME = "$HOME/.config";
     XDG_CACHE_HOME = "$HOME/.cache";
     XDG_DATA_HOME = "$HOME/.local/share";
