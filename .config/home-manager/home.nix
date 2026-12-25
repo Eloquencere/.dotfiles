@@ -6,7 +6,7 @@
 
     news.display = "silent";
 
-    home.sessionVariables = {
+    systemd.user.sessionVariables = {
       FZF_DEFAULT_OPTS = "--ansi";
       STARSHIP_CONFIG = "${config.xdg.configHome}/starship/starship.toml";
       ATUIN_HOME = "${config.xdg.dataHome}/atuin";

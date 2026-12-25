@@ -16,6 +16,22 @@ vim.opt.wrap           = false
 
 -- Intricate settings
 vim.opt.clipboard:append("unnamedplus")
+-- TEMPORARY WORKAROUND: wl-clipboard's focus-stealing helper window makes GNOME
+-- dash-to-dock/ubuntu-dock flash on every copy/paste (especially Neovim yanks).
+-- Use xclip instead; remove this block if Mutter/dash-to-dock handles wl-clipboard
+-- helper windows properly or clipboard provider changes.
+vim.g.clipboard = {
+  name = "xclip",
+  copy = {
+    ["+"] = { "xclip", "-selection", "clipboard" },
+    ["*"] = { "xclip", "-selection", "primary" },
+  },
+  paste = {
+    ["+"] = { "xclip", "-selection", "clipboard", "-o" },
+    ["*"] = { "xclip", "-selection", "primary", "-o" },
+  },
+  cache_enabled = 1,
+}
 vim.opt.modelines  = 0
 
 -- Tabs and Indentation

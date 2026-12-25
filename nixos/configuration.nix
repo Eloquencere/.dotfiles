@@ -8,7 +8,7 @@
 # Boot is fast & everything is customizable, best for gaming
 # config.nix is the best way to go about stuff
 
-{ inputs, config, pkgs, lib, ... }:
+{ config, pkgs, lib, appManager, ... }:
 let
   wallpaper = "file://${pkgs.nixos-artwork.wallpapers.catppuccin-macchiato}/share/backgrounds/nixos/nixos-wallpaper-catppuccin-macchiato.png";
   app-grid-icon = pkgs.linkFarm "nixos-app-grid-icon" [{
@@ -19,14 +19,13 @@ in
 {
   imports = [ ./hardware-configuration.nix ];
 
+  # WARN: Setup pika backup, hermes
+  # Ensure that every line in my ubuntu setup finds a place here
+  # setup disko
+
   system = {
     stateVersion = "26.11";
-    autoUpgrade = {
-      enable = true;
-      dates = "weekly";
-      flake = inputs.self.outPath;
-      flags = [ "--update-input" "nixpkgs" "-L" ];
-    };
+    autoUpgrade.enable = true;
   };
   nix = {
     settings = {
@@ -41,8 +40,31 @@ in
 
   # hardware.enableAllFirmware = true;
   # services.fwupd.enable = true;
-  # hardware.sane.enable = true;
+  hardware = {
+      # cpu.amd.updateMicrocode = true;
+      graphics = {
+        enable = true;
+        enable32Bit = true;
+        # extraPackages = with pkgs; [ nvidia-vaapi-driver ];
+      };
+      # nvidia = {
+      #   modesetting.enable = true;
+      #   powerManagement.enable = true;
+      #   # dynamicBoost.enable = true; # unsure
+      #   open = true;
+      #   nvidiaSettings = true;
+      # };
+  };
+  # services.xserver.videoDrivers = [ "nvidia" ];
 
+  hardware = {
+    uinput.enable = true; # kanata
+    # sane.enable = true;
+    bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+    };
+  };
   services.pipewire = {
     enable = true;
     pulse.enable = true;
@@ -51,33 +73,13 @@ in
       support32Bit = true;
     };
   };
-  hardware.uinput.enable = true;
 
-  # hardware.cpu.amd.updateMicrocode = true;
-  # services = {
-  #   auto-cpufreq.enable = true;
-  #   # fstrim.enable = true;
-  # };
-
-  hardware = {
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-      # extraPackages = with pkgs; [ nvidia-vaapi-driver ];
-    };
-    # nvidia = {
-    #   modesetting.enable = true;
-    #   powerManagement.enable = true;
-    #   # dynamicBoost.enable = true; # unsure
-    #   open = true;
-    #   nvidiaSettings = true;
-    # };
-  };
-  # services.xserver.videoDrivers = [ "nvidia" ];
+  fileSystems."/".options = [ "noatime" ];
+  # services.fstrim.enable = true;
 
   boot = {
     supportedFilesystems = [ "exfat" "ntfs" ];
-    kernel.sysctl."vm.swappiness" = 10;
+    consoleLogLevel = 3;
     kernelParams = [
       # Silent boot
       "quiet"
@@ -88,7 +90,6 @@ in
       "rd.udev.log_level=3"
       # "amd_pstate=active"
     ];
-    consoleLogLevel = 3;
     tmp.cleanOnBoot = true;
     loader = {
       timeout = 2;
@@ -106,15 +107,15 @@ in
   boot.kernelModules = [ "ntsync" ];
   services.udev.extraRules = ''
     KERNEL=="ntsync", MODE="0660", GROUP="users"
+    # Vivado
+    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1443", MODE:="0660", GROUP:="dialout"
+    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="03fd", MODE:="0660", GROUP:="dialout"
+    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0403", ATTR{manufacturer}=="Digilent", MODE:="0660", GROUP:="dialout"
+    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0403", ATTR{manufacturer}=="Xilinx", MODE:="0660", GROUP:="dialout"
   '';
-
-  fileSystems."/" = {
-    options = [ "noatime" ];
-  };
 
   time.timeZone = "America/New_York";
   i18n.defaultLocale = "en_US.UTF-8";
-
   services.resolved.enable = true;
   networking = {
     hostName = "dev-machine";
@@ -122,7 +123,14 @@ in
       enable = true;
       dns = "systemd-resolved";
     };
-    nameservers = [ "1.1.1.2" "1.0.0.2" "9.9.9.9" "2606:4700:4700::1112" "2606:4700:4700::1002" "2620:fe::fe" ];
+    nameservers = [
+      # Cloudflare
+      "1.1.1.2" "2606:4700:4700::1112"
+      "1.0.0.2" "2606:4700:4700::1002"
+      # Quad9
+      "9.9.9.9"         "2620:fe::fe"
+      "149.112.112.112" "2620:fe::9"
+    ];
     firewall.enable = true;
     modemmanager.enable = false;
   };
@@ -134,29 +142,6 @@ in
     allowedUDPPortRanges = [ { from = 1714; to = 1764; } ];
   };
 
-  services = {
-    desktopManager.gnome.enable = true;
-    displayManager.gdm.enable = true;
-    gnome = {
-      gnome-user-share.enable = false;
-      gnome-online-accounts.enable = false; # no gnome online accounts UI
-      evolution-data-server.enable = lib.mkForce false; # no mail/calendar backend
-      localsearch.enable = false; # no file indexer
-      tinysparql.enable = false;
-      gnome-browser-connector.enable = false;
-      gnome-remote-desktop.enable = false;
-      sushi.enable = false;
-      rygel.enable = false;
-    };
-  };
-  programs = { nano.enable = false; };
-  environment.gnome.excludePackages = with pkgs; [
-    yelp showtime simple-scan snapshot baobab epiphany decibels
-    gnome-maps gnome-music gnome-weather gnome-contacts gnome-calendar
-    gnome-characters gnome-logs gnome-connections gnome-console gnome-system-monitor
-    gnome-calculator seahorse gnome-extensions-app gnome-tour gnome-user-docs gnome-font-viewer
-  ];
-
   systemd.sleep.settings.Sleep = {
     AllowSuspend = "no";
     AllowHibernation = "no";
@@ -164,11 +149,39 @@ in
     AllowSuspendThenHibernate = "no";
   };
 
+  services = {
+    desktopManager.gnome.enable = true;
+    displayManager.gdm.enable = true;
+    gnome = {
+      sushi.enable = false;
+      rygel.enable = false;
+      evolution-data-server.enable = lib.mkForce false; # no mail/calendar backend
+      gnome-user-share.enable = false;
+      gnome-online-accounts.enable = false; # no gnome online accounts UI
+      gnome-browser-connector.enable = false;
+      gnome-remote-desktop.enable = false;
+    };
+  };
+  environment.gnome.excludePackages = with pkgs; [
+    yelp showtime simple-scan snapshot baobab epiphany decibels seahorse
+    gnome-maps gnome-music gnome-weather gnome-contacts gnome-calendar
+    gnome-characters gnome-connections gnome-console gnome-system-monitor
+    gnome-calculator gnome-extensions-app gnome-tour gnome-user-docs gnome-font-viewer
+  ];
+
+  fonts = {
+    enableDefaultPackages = true;
+    packages = with pkgs; [ nerd-fonts.ubuntu-sans ];
+  };
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [ libxkbcommon libX11 libXi libXtst ];
+  };
+
   users.users.eloquencer = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "libvirtd" "input" "uinput" "dialout" "video" "render" ];
     shell = pkgs.zsh;
-    initialHashedPassword = "$6$QZcaDnXHiF8dwh/.$T1yrJTQogSiGmdelvTelEiY0IYkxjGTJHyyzvkoLptnKJdvhxVcTOOZh8olY1ID/v1zUzOmvCod.GgTeAcj5X1";
 
     # WARN: VM tests
     openssh.authorizedKeys.keys = [
@@ -176,12 +189,12 @@ in
     ];
   };
 
-  fonts = {
-    packages = with pkgs; [ ubuntu-sans-mono nerd-fonts.ubuntu-sans ];
-  };
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [ libxkbcommon libX11 libXi libXtst ];
+  environment.sessionVariables = {
+    # xdg.directories.enable - insert an extra / at the end
+    XDG_CONFIG_HOME = "$HOME/.config";
+    XDG_CACHE_HOME = "$HOME/.cache";
+    XDG_DATA_HOME = "$HOME/.local/share";
+    XDG_STATE_HOME = "$HOME/.local/state";
   };
 
   programs.zsh = {
@@ -190,10 +203,14 @@ in
     histFile = "/dev/null";
   };
   environment.sessionVariables.ZDOTDIR = "$XDG_CONFIG_HOME/zsh";
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
+  programs = {
+    nano.enable = false;
+    neovim = {
+      enable = true;
+      defaultEditor = true;
+    };
   };
+  programs.appimage = { enable = true; binfmt = true; };
   programs.brave = {
     enable = true;
     policies = {
@@ -204,22 +221,6 @@ in
       BraveP3AEnabled = false;
       BraveStatsPingEnabled = false;
     };
-  };
-  programs.appimage = { enable = true; binfmt = true; };
-  programs = {
-    steam = {
-      enable = true;
-      gamescopeSession.enable = true;
-      extraCompatPackages = with pkgs; [
-        proton-ge-bin
-      ];
-    };
-    gamescope = {
-      enable = true;
-      capSysNice = true;
-      # enableWsi = true;
-    };
-    gamemode.enable = true;
   };
   programs.virt-manager.enable = true;
   virtualisation = {
@@ -233,31 +234,47 @@ in
       dockerCompat = true;
     };
   };
+  programs = {
+    steam = {
+      enable = true;
+      gamescopeSession.enable = true;
+      extraCompatPackages = with pkgs; [ proton-ge-bin ];
+    };
+    gamescope = {
+      enable = true;
+      capSysNice = true;
+      # enableWsi = true;
+    };
+    gamemode.enable = true;
+  };
+
   environment.systemPackages = with pkgs; [
-    python3
-    pkg-config gnumake gcc gdb valgrind strace
-    yaru-theme wl-clipboard
-    mission-center vlc
+    # System
+    python3 pkg-config gnumake gcc gdb valgrind strace
+    yaru-theme wl-clipboard xclip
+    # Apps
+    mission-center vlc gnome-extension-manager
+    qalculate-gtk ghostty distrobox gradia appManager
+    # CLI
+    git stow trash-cli dos2unix
+    btop unrar unzip ffmpeg
+    # Virtualisation
+    vulkan-tools wineWow64Packages.waylandFull
+    # Extensions
     gnomeExtensions.dash-to-dock app-grid-icon
-    gnomeExtensions.desktop-icons-ng-ding gnomeExtensions.bluetooth-battery-meter
-    gnomeExtensions.custom-hot-corners-extended gnomeExtensions.just-perfection
-    gnomeExtensions.blur-my-shell gnomeExtensions.space-bar gnomeExtensions.copyous
-    gnome-extension-manager unrar unzip ffmpeg
-    git btop testdisk dos2unix trash-cli stow
-    qalculate-gtk ghostty distrobox
-    wineWow64Packages.waylandFull
+    gnomeExtensions.desktop-icons-ng-ding
+    gnomeExtensions.bluetooth-battery-meter
+    gnomeExtensions.just-perfection
+    gnomeExtensions.copyous
+    # gnomeExtensions.space-bar
+    # gnomeExtensions.blur-my-shell
+    # gnomeExtensions.custom-hot-corners-extended
   ];
   xdg.terminal-exec = {
     settings.default = [ "com.mitchellh.ghostty.desktop" ];
   };
   environment.sessionVariables = {
-    # Custom replacement for xdg.directories.enable; values intentionally have no trailing slash.
-    XDG_CONFIG_HOME = "$HOME/.config";
-    XDG_CACHE_HOME = "$HOME/.cache";
-    XDG_DATA_HOME = "$HOME/.local/share";
-    XDG_STATE_HOME = "$HOME/.local/state";
     TERMINAL = "ghostty";
-    WINEPREFIX = "$XDG_DATA_HOME/wineprefixes/default";
   };
 
   programs.dconf.profiles.user.databases = [
@@ -334,6 +351,7 @@ in
             "blur-my-shell@aunetx"
             "space-bar@luchrioh"
             "copyous@boerdereinar.dev"
+            "gradia-integration@alexandervanhee.github.io"
           ];
         };
 
@@ -424,14 +442,12 @@ in
          ];
        };
 
-
        # "org/gnome/shell/extensions/display-brightness-ddcutil" = {
        #   button-location = 1;
        # };
       };
     }
   ];
-
 
   # WARN: VM stuff
   services = {
@@ -442,8 +458,6 @@ in
       settings = { PasswordAuthentication = false; KbdInteractiveAuthentication = false; PermitRootLogin = "no"; };
     };
   };
-
-  # Setup pika backup, hermes & save to dotfiles
 
 
   # # Disappointing Hyprland stuff
