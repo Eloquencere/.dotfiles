@@ -1,10 +1,10 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 
-sudo nala install -y tio
-sudo usermod -aG dialout $USER
 
 sudo snap install logisim-evolution-snapcraft
+sudo nala install --yes cpanm
 
+sudo usermod -aG dialout "$USER"
 cpanm --sudo Verilog::Std
 
 # # export PYTHONPATH=$(python3 -c "import site; print(site.getsitepackages()[0])"):$PYTHONPATH

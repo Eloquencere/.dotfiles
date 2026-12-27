@@ -19,9 +19,7 @@ in
 {
   imports = [ ./hardware-configuration.nix ];
 
-  # WARN: Setup pika backup, hermes
-  # Ensure that every line in my ubuntu setup finds a place here
-  # setup disko
+  # WARN: Setup pika backup, hermes, disko
 
   system = {
     stateVersion = "26.11";

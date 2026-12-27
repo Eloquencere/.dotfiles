@@ -4,19 +4,23 @@
     ./dconf.nix
   ];
 
+  programs.home-manager.enable = true;
   home = {
-    stateVersion = "26.05"; # Please check HM release notes before changing this number
+    stateVersion = "26.05";
     username = username;
     homeDirectory = "/home/${username}";
   };
   news.display = "silent";
 
+  nix.assumeXdg = true;
   nix.gc = {
     persistent = true;
     automatic = true;
-    frequency = "weekly";
-    options = "--delete-older-than 14d";
+    dates = "weekly";
   };
+  home.activation.homeManagerPrune = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.nix}/bin/nix-env --profile "$HOME/.local/state/nix/profiles/home-manager" --delete-generations +5
+  '';
 
   # Nerd Fonts for terminal icons (Starship, etc.)
   fonts.fontconfig.enable = true;
@@ -26,7 +30,7 @@
     # Terminial Experience
     starship unstable.atuin fzf
     zoxide eza bat ripgrep duf delta fd
-    yazi unstable.fastfetch
+    btop yazi unstable.fastfetch
     # Dev
     croc tio rclone
     unstable.zellij

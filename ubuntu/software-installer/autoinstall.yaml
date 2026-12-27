@@ -105,9 +105,18 @@ autoinstall:
 
   late-commands:
     - curtin in-target -- bash -c "dpkg --add-architecture i386; apt-get update"
+    - curtin in-target -- bash -c "add-apt-repository --yes ppa:git-core/ppa"
 
     - curtin in-target -- flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
+    - |
+      curtin in-target -- sh -c '
+        printf "%s\n" \
+          "# Quiet boot: errors still visible; no VT cursor; kernel info suppressed" \
+          "GRUB_CMDLINE_LINUX_DEFAULT=\"\$GRUB_CMDLINE_LINUX_DEFAULT loglevel=3 udev.log_level=3 vt.global_cursor_default=0\"" \
+          > /etc/default/grub.d/99-local-quiet.cfg
+      '
+    - curtin in-target -- update-grub
     - curtin in-target -- sh -c 'printf "%s\n" "vm.swappiness=15" > /etc/sysctl.d/60-swappiness.conf'
 
     - curtin in-target -- mkdir -p /etc/systemd/resolved.conf.d
@@ -139,5 +148,3 @@ autoinstall:
         printf "%s\n" "ZDOTDIR=\${XDG_CONFIG_HOME:-\$HOME/.config}/zsh" \
           > /etc/environment.d/70-zsh.conf
       '
-
-  shutdown: poweroff # WARN: change to 'reboot' on the real thing

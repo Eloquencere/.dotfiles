@@ -1,20 +1,14 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 
-cd "$(dirname "${(%):-%x}")" # change directory to script location
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit # change directory to script location
 
 sudo sh -c "nala full-upgrade -y; nala autoremove --purge -y; nala clean"
 sudo snap refresh
 app-manager --update-all
 flatpak update --assumeyes; flatpak uninstall --unused --delete-data --assumeyes
 
-# nix profile upgrade --all # updates home-manager
-# nix flake update home-manager
-cd $XDG_CONFIG_HOME/home-manager
-read -qt 10 "?Run 'nix flake update' (y/N)? " && nix flake update nixpkgs nixpkgs-unstable
-home-manager switch --flake .
-home-manager news &> /dev/null
-nix-collect-garbage --delete-old
-cd -
+nix flake update nixpkgs nixpkgs-unstable
+home-manager switch
 
 mise upgrade && mise cache clear && mise prune -y
 pip install --upgrade pip && pip cache purge
@@ -29,12 +23,11 @@ sudo journalctl --vacuum-time=7d
 echo "Update Lazy plugins & Mason, restart your machine"
 
 
-# fwupdmgr refresh --force && fwupdmgr update -y
+# # Run manually
+# uv cache prune
+# ./fetch-oss-cad-suite.sh
 
-# # Update nix pkg manager (Manually)
-# sudo $(which nix-env) --install --file '<nixpkgs>' --attr nix -I nixpkgs=channel:nixpkgs-unstable
-# sudo systemctl daemon-reload
-# sudo systemctl restart nix-daemon
+# fwupdmgr refresh --force && fwupdmgr update -y
 
 # # XDM 9 (deb only: no apt repo, snap or flatpak to upgrade it, so poll GitHub releases)
 # xdm_tag="$(curl -fsSL -H 'Accept: application/vnd.github+json' \
@@ -44,13 +37,8 @@ echo "Update Lazy plugins & Mason, restart your machine"
 # xdm_cur="$(dpkg-query -W -f '${Version}' xdm-app 2>/dev/null)"
 # if [[ -n $xdm_cur && $xdm_new != "$xdm_cur" ]] && \
 #    [[ $(printf '%s\n%s\n' "$xdm_cur" "$xdm_new" | sort -V | tail -1) == "$xdm_new" ]]; then
-#     wget -O /tmp/xdm-app.deb \
+#     curl -fsSLo /tmp/xdm-app.deb \
 #       "https://github.com/subhra74/xdm/releases/download/$xdm_tag/xdm-app_${xdm_new}_$(dpkg --print-architecture).deb"
 #     sudo nala install -y /tmp/xdm-app.deb
 #     rm -f /tmp/xdm-app.deb
 # fi
-
-# # Run manually
-# uv cache prune
-# ./fetch-oss-cad-suite.sh
-

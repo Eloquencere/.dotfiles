@@ -192,7 +192,6 @@ in
           "org.gnome.clocks.desktop"
           "org.gnome.Characters.desktop"
           "org.gnome.Calendar.desktop"
-          "org.gnome.Documents.desktop" # NOTE: idk what this is
           "snap-store_snap-store.desktop"
         ];
       };
@@ -201,8 +200,8 @@ in
           "office"
           "project-management"
           "coding"
-          "xilinx"
           "kicad"
+          "xilinx"
           "virtualisation"
           "games"
           "security"
@@ -211,7 +210,6 @@ in
           "disk-utilities"
           "network-utilities"
           "language-support"
-          "scrcpy"
         ];
       };
 
@@ -220,7 +218,6 @@ in
         "zotero.desktop"
         "drawio_drawio.desktop"
         "org.kde.drawy.desktop"
-        "com.github.jeromerobert.pdfarranger.desktop"
         "net.epson.epsonscan2.desktop"
         "io.github.Qalculate.desktop"
         "be.alexandervanhee.gradia.desktop"
@@ -237,19 +234,9 @@ in
       ];
       "org/gnome/desktop/app-folders/folders/coding" = mkFolder "Coding" [
         "com.microsoft.VSCode.desktop"
-        "antigravity.desktop"
         "logisim-evolution-snapcraft_logisim-evolution-snapcraft.desktop"
         "org.kicad.kicad.desktop"
         "org.ghidra_sre.Ghidra.desktop"
-      ];
-      "org/gnome/desktop/app-folders/folders/xilinx" = mkFolder "Xilinx" [
-        "Vivado 2025.1_1789762569526.desktop"
-        "Vivado 2025.1 Tcl Shell_1789762569526.desktop"
-        "Vitis 2025.1_1789762569515.desktop"
-        "Vitis Commandline Tool 2025.1_1789762569516.desktop"
-        "Vitis Model Composer 2025.1_1789762569486.desktop"
-        "XSCT 2025.1_1789762569515.desktop"
-        "Xilinx Information Center_1789762569518.desktop"
       ];
       "org/gnome/desktop/app-folders/folders/kicad" = mkFolder "KiCAD" [
         "org.kicad.gerbview.desktop"
@@ -257,6 +244,27 @@ in
         "org.kicad.pcbcalculator.desktop"
         "org.kicad.pcbnew.desktop"
         "org.kicad.eeschema.desktop"
+      ];
+      "org/gnome/desktop/app-folders/folders/xilinx" = mkFolder "Xilinx" [
+        "Add Design Tools or Devices 2025.1_1789762569527.desktop"
+        "Documentation Navigator_1789762569546.desktop"
+        "Manage Licenses 2025.1_1789762569527.desktop"
+        "PDM 2025.1_1789762569536.desktop"
+        "Uninstall 2025.1_1789762569527.desktop"
+        "Uninstall DocNav_1789762569546.desktop"
+        "Uninstall PDM 2025.1_1789762569537.desktop"
+        "Uninstall Xilinx Information Center_1788905124993.desktop"
+        "Uninstall Xilinx Information Center_1789762569516.desktop"
+        "Uninstall Xilinx Information Center_1789762569517.desktop"
+        "Vitis 2025.1_1789762569515.desktop"
+        "Vitis Commandline Tool 2025.1_1789762569516.desktop"
+        "Vitis Model Composer 2025.1_1789762569486.desktop"
+        "Vivado 2025.1 Tcl Shell_1789762569526.desktop"
+        "Vivado 2025.1_1789762569526.desktop"
+        "Xilinx Information Center_1788905124993.desktop"
+        "Xilinx Information Center_1789762569517.desktop"
+        "Xilinx Information Center_1789762569518.desktop"
+        "XSCT 2025.1_1789762569515.desktop"
       ];
       "org/gnome/desktop/app-folders/folders/virtualisation" = mkFolder "Virtualisation" [
         "virt-manager.desktop"
@@ -300,7 +308,6 @@ in
         "usb-creator-gtk.desktop"  # Starup Disk Creator
         "org.bleachbit.BleachBit.desktop"
         "bleachbit-root.desktop"
-        "org.gnome.FileRoller.desktop"
       ];
       "org/gnome/desktop/app-folders/folders/network-utilities" = mkFolder "Network Utilities" [
         "org.remmina.Remmina.desktop"
@@ -312,10 +319,6 @@ in
         "org.gnome.font-viewer.desktop"
         "org.gnome.Characters.desktop"
         "gnome-language-selector.desktop"
-      ];
-      "org/gnome/desktop/app-folders/folders/scrcpy" = mkFolder "Scrcpy" [
-        "scrcpy.desktop"
-        "scrcpy-console.desktop"
       ];
 
       "org/gnome/shell" = {
@@ -333,13 +336,11 @@ in
             "office"
             "project-management"
             "coding"
-            "xilinx"
             "virtualisation"
             "games"
             "net.ankiweb.Anki.desktop"
             "surfshark_surfshark.desktop"
             "xdm-app.desktop"
-            "tv.kodi.Kodi.desktop"
             "net.nokyan.Resources.desktop"
           ])
           (mkPage[
@@ -349,8 +350,8 @@ in
             "network-utilities"
             "software-management"
             "kicad"
+            "xilinx"
             "language-support"
-            "scrcpy"
             # "io.github.diegopvlk.Cine.desktop"
             "org.gnome.Calendar.desktop"
             "org.gnome.Settings.desktop"

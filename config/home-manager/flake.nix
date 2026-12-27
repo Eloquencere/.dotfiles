@@ -20,7 +20,7 @@
   in
   {
     homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
-      nixpkgs.pkgs = pkgs;
+      pkgs = pkgs;
       extraSpecialArgs = { inherit unstable username; };
       modules = [
         ./home.nix

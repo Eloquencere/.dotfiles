@@ -8,7 +8,6 @@ export HERMES_HOME="$HOME/.hermes"
 export LEDGER_FILE="$HOME/Documents/Obsidian/Finances/finances.journal"
 export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
 export PERL_CPANM_HOME="$XDG_CACHE_HOME/cpanm"
-export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
 
 # PATH (zsh array; typeset -U prevents duplicates on repeated sourcing)
 typeset -U path

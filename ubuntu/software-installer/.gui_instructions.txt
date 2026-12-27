@@ -10,7 +10,6 @@
   - [ ] Grand Theft Focus
   - [ ] AATWS
   (Optional)
-  - winrects@cua (cua_driver)
   - Battery time (pomoke)
   - Brightness control using ddcutil
   - Wiggle - No support
@@ -95,7 +94,7 @@
         keep this remote? y
         quit
     $ mkdir ~/Backups
-    - Pika -> Preferences -> Post-Backup command: [ "$OUTCOME" = COMPLETED ] && [ -f "$URL/config" ] && $HOME/.nix-profile/bin/rclone sync "$URL" onedrive:Dev-Hub/Workspace-Backups/pika-lnx-bkp --delete-after
+    - Pika -> Preferences -> Post-Backup command: [ "$OUTCOME" = COMPLETED ] && [ -f "$URL/config" ] && ${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/bin/rclone sync "$URL" onedrive:Dev-Hub/Workspace-Backups/pika-lnx-bkp --delete-after
     - Set the title as "pika"
     (Restore backup on new machine)
     $ rclone copy "onedrive:Dev-Hub/Workspace-Backups/pika-lnx-bkp" ~/Backups/pika --progress
@@ -106,4 +105,9 @@
   - Install ClamAV (Anti-Virus) - youtube.com/watch?v=fCAvpFB5x6g
   - Comic book reader - Komikku or Foliage
   - For mouse scroll wheel issues - sudo nala install imwheel
+
+  - For AMDGPU issues
+    printf '%s\n' 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT amdgpu.dcdebugmask=0x410"' \
+     | sudo tee /etc/default/grub.d/99-local-amdgpu.cfg >/dev/null
+    sudo update-grub
 

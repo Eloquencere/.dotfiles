@@ -1,6 +1,6 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 
-cd "$(dirname "${(%):-%x}")" # change directory to script location
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit # change directory to script location
 sudo -v
 
 latest_tag() {
@@ -12,12 +12,12 @@ latest_tag() {
 
 # AppManager
 tag="$(latest_tag kem-a/AppManager)"
-wget -O appmanager.AppImage "https://github.com/kem-a/AppManager/releases/download/$tag/AppManager-${tag#v}-anylinux-x86_64.AppImage"
+curl -fsSLo appmanager.AppImage "https://github.com/kem-a/AppManager/releases/download/$tag/AppManager-${tag#v}-anylinux-x86_64.AppImage"
 chmod +x ./appmanager.AppImage && ./appmanager.AppImage
 
 # WinBoat
 tag="$(latest_tag TibixDev/winboat)"
-wget -O winboat.AppImage "https://github.com/TibixDev/winboat/releases/download/$tag/winboat-${tag#v}-x86_64.AppImage"
+curl -fsSLo winboat.AppImage "https://github.com/TibixDev/winboat/releases/download/$tag/winboat-${tag#v}-x86_64.AppImage"
 app-manager install ./winboat.AppImage
 
 # GUI setup
@@ -25,21 +25,21 @@ open .gui_instructions.txt
 
 # KiCAD
 tag="$(latest_tag KiCad/kicad-source-mirror)"
-version="${${tag#v}%.*}"
-sudo add-apt-repository --yes ppa:kicad/kicad-$version-releases
+version="${tag#v}"
+version="${version%.*}"
+sudo add-apt-repository --yes "ppa:kicad/kicad-$version-releases"
 sudo nala install --install-recommends -y kicad
 
 tag="$(latest_tag subhra74/xdm)"
-wget -O xdm-app.deb \
+curl -fsSLo xdm-app.deb \
   "https://github.com/subhra74/xdm/releases/download/$tag/xdm-app_${tag#v}_$(dpkg --print-architecture).deb"
 sudo nala install -y ./xdm-app.deb
 rm -f ./xdm-app.deb
 
-source ./hdl_essentials.zsh
+./hdl_essentials.sh
 ../continual-reference/fetch-oss-cad-suite.sh
 
-nix profile add 'nixpkgs#home-manager'
-home-manager switch
+nix run github:nix-community/home-manager/release-26.05 -- switch # WARN: upgrade
 
 # Kanata (home-mngr) setup
 sudo groupadd -f uinput
@@ -47,7 +47,7 @@ echo 'KERNEL=="uinput", MODE="0660", GROUP="uinput", OPTIONS+="static_node=uinpu
   | sudo tee /etc/udev/rules.d/99-uinput.rules
 sudo udevadm control --reload-rules
 sudo udevadm trigger
-sudo usermod -aG input,uinput $USER
+sudo usermod -aG input,uinput "$USER"
 
 # Mise
 mise trust; mise install
@@ -63,7 +63,7 @@ hex
 xdg-mime default org.gnome.TextEditor.desktop text/markdown
 touch ~/Templates/file
 rmdir ~/{Public,Music}
-mkdir -p $HOME/Projects ~/Transfers/croc
+mkdir -p "$HOME/Projects" ~/Transfers/croc
 printf '%s\n' \
   "file://$HOME/Downloads" \
   "file://$HOME/Documents" \
@@ -71,12 +71,12 @@ printf '%s\n' \
   "file://$HOME/Projects" \
   "file://$HOME/Pictures" \
   "file://$HOME/Transfers" \
-  >! $XDG_CONFIG_HOME/gtk-3.0/bookmarks
+  >| "$XDG_CONFIG_HOME/gtk-3.0/bookmarks"
 
 # Git
-mkdir -p $XDG_CONFIG_HOME/git
-touch $XDG_CONFIG_HOME/git/config
-git config --file $XDG_CONFIG_HOME/git/config init.defaultBranch main
+mkdir -p "$XDG_CONFIG_HOME/git"
+touch "$XDG_CONFIG_HOME/git/config"
+git config --file "$XDG_CONFIG_HOME/git/config" init.defaultBranch main
 git config --global core.whitespace error
 git config --global core.preloadindex true
 git config --global core.pager delta
@@ -86,10 +86,10 @@ git config --global delta.side-by-side true
 git config --global interactive.diffFilter 'delta --color-only'
 git config --global diff.colorMoved default
 git config --global merge.conflictstyle diff3
-read -q "user_choice?Would you like to log into your git account (y/N)? "; echo
-if [[ $user_choice =~ ^[Yy]$ ]]; then
+read -r -n 1 -p "Would you like to log into your git account (y/N)? " user_choice; echo
+if [[ "$user_choice" =~ ^[Yy]$ ]]; then
     git config --global user.name "Eloquencere"
-    read -r "email?Email ID: "
+    read -r -p "Email ID: " email
     git config --global user.email "$email"
     echo "you need to login to Github as well"
     gh auth login --scopes project,repo,read:org,gist
@@ -114,14 +114,14 @@ BLOAT_APT=(
 sudo nala purge -y "${BLOAT_APT[@]}"
 
 sudo nala install --fix-broken -y
-source ../continual-reference/software_updater.zsh
+../continual-reference/software_updater.sh
 
 # Clean up
-rm -f ~/{.bash*,.profile,.zshrc,.zcompdump}
+rm -f ~/{.bash*,.profile,.zshrc,.zcompdump,.zprofile}
 find ~/.cache -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
-rm -rf ~/.mozilla
+rm -rf ~/{.atuin,.mozilla}
 
-read "?Address all other open windows & Press Enter to reboot and consolidate the installation..."
+read -r -p "Address all other open windows & Press Enter to reboot and consolidate the installation..."
 sudo shutdown -r now
 
 # # Doom Emacs

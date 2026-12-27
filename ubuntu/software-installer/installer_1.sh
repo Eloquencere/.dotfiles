@@ -1,11 +1,10 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 
 # Convert gui setup to declarative in some way
 # Switch to using long form of commands where possible/needed
-# NOTE: change these files to .sh
 # WARN: Set hermes_home to $XDG_DATA_HOME like the rest (before running)
 
-cd "$(dirname "${(%):-%x}")" # change to script location
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit # change to script location
 sudo -v
 
 echo "Welcome to the *Ubuntu 26.04 LTS* installer :)"
@@ -16,24 +15,25 @@ gsettings set org.gnome.desktop.background picture-uri-dark "file://$HOME/.dotfi
 gsettings set org.gnome.desktop.background picture-options 'zoom'
 
 sudo nala full-upgrade -y
-cd ~/.dotfiles/ && stow config --target=~/.config --verbose=1 && cd -
+stow --dir="$HOME/.dotfiles" config --target="$HOME/.config" --verbose=1
+install -d -m 755 "$HOME/.local/bin"
 
 # Browser
 name='brave-browser'
 sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
 sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
-sudo nala install --update -y $name
-xdg-settings set default-web-browser $name.desktop
-xdg-mime default $name.desktop x-scheme-handler/mailto
-$name &
+sudo nala install --update -y "$name"
+xdg-settings set default-web-browser "$name.desktop"
+xdg-mime default "$name.desktop" x-scheme-handler/mailto
+"$name" &
 
 # Ghostty
 sudo add-apt-repository -y ppa:mkasberg/ghostty-ubuntu
 sudo nala install -y ghostty
-mkdir -p $HOME/.local/share/applications
+mkdir -p "$HOME/.local/share/applications"
 sed 's/ --gtk-single-instance=true//' /usr/share/applications/com.mitchellh.ghostty.desktop \
-  > $HOME/.local/share/applications/com.mitchellh.ghostty.desktop
-update-desktop-database $HOME/.local/share/applications
+  > "$HOME/.local/share/applications/com.mitchellh.ghostty.desktop"
+update-desktop-database "$HOME/.local/share/applications"
 
 # Docker
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
@@ -47,7 +47,7 @@ printf '%s\n' \
   'Signed-By: /etc/apt/keyrings/docker.asc' \
   | sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null
 sudo nala install --update -y docker-ce docker-ce-cli containerd.io docker-compose-plugin freerdp3-x11
-sudo usermod -aG docker $USER
+sudo usermod -aG docker "$USER"
 
 # VSCode
 curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/microsoft.gpg
@@ -70,25 +70,22 @@ printf '%s\n' \
   'Components: main' \
   'Signed-By: /usr/share/keyrings/onlyoffice.gpg' \
   | sudo tee /etc/apt/sources.list.d/onlyoffice.sources > /dev/null
-sudo nala install --update -y onlyoffice-desktopeditors
+sudo nala install --update -y --no-install-recommends onlyoffice-desktopeditors
 
 # Zotero
 curl -sL https://raw.githubusercontent.com/retorquere/zotero-pkg/master/install.sh | sudo bash
 sudo nala install --update -y zotero
 
-# tailscale
-curl -fsSL https://tailscale.com/install.sh | sh
-
 # Mise
 sudo add-apt-repository -y ppa:jdxcode/mise
 sudo nala install -y mise
 
-sudo add-apt-repository -y ppa:git-core/ppa
+# tailscale
+curl -fsSL https://tailscale.com/install.sh | sh
 
 APPS_APT=(
-    "vulkan-tools"
     "gdb" "valgrind" "strace" # C-compiler
-    "ffmpeg"
+    "vulkan-tools" "ffmpeg"
     "gnome-shell-extension-manager" "bleachbit"
     "virt-manager" "qemu-system-x86" "qemu-utils" "libvirt-daemon-system" "libvirt-clients" "bridge-utils"
     "testdisk" "timeshift" # Data Recovery
@@ -97,7 +94,7 @@ sudo nala install -y "${APPS_APT[@]}"
 
 sudo nala install -y gufw
 sudo ufw --force enable
-mkdir -p $HOME/Transfers/GSConnect
+mkdir -p "$HOME/Transfers/GSConnect"
 sudo ufw allow 1714:1764/tcp
 sudo ufw allow 1714:1764/udp
 
@@ -116,9 +113,8 @@ echo 'ntsync' | sudo tee /etc/modules-load.d/ntsync.conf
 echo 'SUBSYSTEM=="misc", KERNEL=="ntsync", MODE="0660", TAG+="uaccess"' \
   | sudo tee /etc/udev/rules.d/70-ntsync.rules
 mkdir -p ~/Games/{Manual,Ryujinx}
-wget https://repo.steampowered.com/steam/archive/precise/steam_latest.deb
-sudo apt install ./steam_latest.deb
 GAMES_NALA=(
+    steam
     gamemode
     # # Optional
     # gnome-chess
@@ -161,7 +157,7 @@ flatpak install --assumeyes flathub "${ADDITIONAL_APPS_FLATPAK[@]}"
 # Gradia
 flatpak install --assumeyes flathub be.alexandervanhee.gradia
 git clone https://github.com/AlexanderVanhee/gradia-capture.git && \
-cd gradia-capture && ./build.sh -i && cd -
+cd gradia-capture && ./build.sh -i && cd - || exit
 rm -rf gradia-capture
 
 # Nixpkg manager
@@ -169,21 +165,21 @@ curl -fsSL https://channels.nixos.org/nix-latest/nix-installer \
   | sh -s -- install \
     --no-confirm \
     --enable-flakes \
-    # --extra-conf 'use-xdg-base-directories = true' \
-    --extra-conf 'auto-optimise-store = true'
+    --extra-conf 'auto-optimise-store = true' \
+    --extra-conf 'use-xdg-base-directories = true'
 
 echo "This is the end of installer_1, run installer_2 after a reboot"
 sleep 2
 
 # # Wine
 # sudo mkdir -pm755 /etc/apt/keyrings
-# wget -O - https://dl.winehq.org/wine-builds/winehq.key | sudo gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key -
-# sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/ubuntu/dists/resolute/winehq-resolute.sources
+# curl -fsSL https://dl.winehq.org/wine-builds/winehq.key | sudo gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key -
+# sudo curl -fsSLo /etc/apt/sources.list.d/winehq-resolute.sources https://dl.winehq.org/wine-builds/ubuntu/dists/resolute/winehq-resolute.sources
 # sudo nala update
 # sudo nala install -y --install-recommends winehq-stable
 
 # # Signal
-# wget -O- https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg;
+# curl -fsSL https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg;
 # cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null
 # echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/signal-desktop-keyring.gpg] https://updates.signal.org/desktop/apt xenial main' |\
 #   sudo tee /etc/apt/sources.list.d/signal-xenial.list
@@ -191,7 +187,7 @@ sleep 2
 # rm -rf signal-desktop-keyring.gpg
 
 # # Docker desktop
-# wget -O docker-desktop.deb 'https://desktop.docker.com/linux/main/amd64/docker-desktop-amd64.deb?utm_source=docker&utm_medium=webreferral&utm_campaign=docs-driven-download-linux-amd64'
+# curl -fsSLo docker-desktop.deb 'https://desktop.docker.com/linux/main/amd64/docker-desktop-amd64.deb?utm_source=docker&utm_medium=webreferral&utm_campaign=docs-driven-download-linux-amd64'
 # sudo nala install -y ./docker-desktop.deb
 # rm -f ./docker-desktop.deb
 
