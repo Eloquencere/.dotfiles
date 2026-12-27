@@ -16,9 +16,9 @@
   
   home.packages = with pkgs; [
     # Terminal
-    starship atuin zoxide
+    starship atuin
     # CLI
-    eza fd bat ripgrep duf delta fzf
+    zoxide eza fd bat ripgrep duf delta fzf
     croc gh lazygit tio
     mise
     # Documentation

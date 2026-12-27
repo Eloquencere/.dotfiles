@@ -8,6 +8,7 @@ cargo.binstall_quickinstall = true
 
 
 [tools]
+"packslip:github.com/jdx/usage" = "latest" # tab completion (for mise, best handled by mise)
 # Package manager
 "aqua:cargo-bins/cargo-binstall" = "latest"
 
@@ -29,11 +30,6 @@ cargo.binstall_quickinstall = true
 "npm:wavedrom-cli" = "latest"
 # "pipx:fusesoc" = "latest"
 
-# CLI tools
-"packslip:github.com/jdx/usage" = "latest" # tab completion (for mise, best handled by mise)
-"aqua:zellij-org/zellij" = "latest"
-"aqua:fastfetch-cli/fastfetch" = "latest"
-"aqua:sxyazi/yazi" = "latest"
 # Agentic AI
 "npm:cline" = "latest"
 "npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }

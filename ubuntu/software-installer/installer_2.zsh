@@ -10,18 +10,6 @@ latest_tag() {
         | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1
 }
 
-# KiCAD
-tag="$(latest_tag KiCad/kicad-source-mirror)"
-version="${${tag#v}%.*}"
-sudo add-apt-repository --yes ppa:kicad/kicad-$version-releases
-sudo nala install --install-recommends -y kicad
-
-tag="$(latest_tag subhra74/xdm)"
-wget -O xdm-app.deb \
-  "https://github.com/subhra74/xdm/releases/download/$tag/xdm-app_${tag#v}_$(dpkg --print-architecture).deb"
-sudo nala install -y ./xdm-app.deb
-rm -f ./xdm-app.deb
-
 # AppManager
 tag="$(latest_tag kem-a/AppManager)"
 wget -O appmanager.AppImage "https://github.com/kem-a/AppManager/releases/download/$tag/AppManager-${tag#v}-anylinux-x86_64.AppImage"
@@ -35,10 +23,25 @@ app-manager install ./winboat.AppImage
 # GUI setup
 open .gui_instructions.txt
 
+# KiCAD
+tag="$(latest_tag KiCad/kicad-source-mirror)"
+version="${${tag#v}%.*}"
+sudo add-apt-repository --yes ppa:kicad/kicad-$version-releases
+sudo nala install --install-recommends -y kicad
+
+tag="$(latest_tag subhra74/xdm)"
+wget -O xdm-app.deb \
+  "https://github.com/subhra74/xdm/releases/download/$tag/xdm-app_${tag#v}_$(dpkg --print-architecture).deb"
+sudo nala install -y ./xdm-app.deb
+rm -f ./xdm-app.deb
+
 source ./hdl_essentials.zsh
 ../continual-reference/fetch-oss-cad-suite.sh
 
-# Kanata (nix) setup
+nix profile add 'nixpkgs#home-manager'
+home-manager switch
+
+# Kanata (home-mngr) setup
 sudo groupadd -f uinput
 echo 'KERNEL=="uinput", MODE="0660", GROUP="uinput", OPTIONS+="static_node=uinput"' \
   | sudo tee /etc/udev/rules.d/99-uinput.rules
@@ -46,37 +49,29 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 sudo usermod -aG input,uinput $USER
 
-nix profile add 'nixpkgs#home-manager'
-sleep 2
-home-manager switch # WARN: can freeze here
-sleep 2
-
 # Mise
 mise trust; mise install
+
+# Hermes
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --skip-setup
+
+# Speech to Text
+curl -fsSL https://anoma.ly/hex/install-linux.sh | sh
+hex
 
 # Improving nautilus
 xdg-mime default org.gnome.TextEditor.desktop text/markdown
 touch ~/Templates/file
-
 rmdir ~/{Public,Music}
+mkdir -p $HOME/Projects ~/Transfers/croc
 printf '%s\n' \
   "file://$HOME/Downloads" \
   "file://$HOME/Documents" \
   "file://$HOME/Desktop/NCSU" \
-  >! $XDG_CONFIG_HOME/gtk-3.0/bookmarks
-mkdir -p $HOME/Projects
-echo "file://$HOME/Projects" >> $XDG_CONFIG_HOME/gtk-3.0/bookmarks
-printf '%s\n' \
+  "file://$HOME/Projects" \
   "file://$HOME/Pictures" \
-  >> $XDG_CONFIG_HOME/gtk-3.0/bookmarks
-
-mkdir -p $ZDOTDIR/personal
-read -r "croc_id?Enter the ID granted by your admin to register with your team via croc: "
-echo "# Croc
-export CROC_SELF_TRANSFER_ID=$croc_id" >! $ZDOTDIR/personal/zshenv.zsh
-echo "Move a copy of the collaborators database given by your admin to the zsh home directory"
-mkdir -p ~/Transfers/croc
-echo "file://$HOME/Transfers" >> $XDG_CONFIG_HOME/gtk-3.0/bookmarks
+  "file://$HOME/Transfers" \
+  >! $XDG_CONFIG_HOME/gtk-3.0/bookmarks
 
 # Git
 mkdir -p $XDG_CONFIG_HOME/git
@@ -98,17 +93,11 @@ if [[ $user_choice =~ ^[Yy]$ ]]; then
     git config --global user.email "$email"
     echo "you need to login to Github as well"
     gh auth login --scopes project,repo,read:org,gist
-    git config --global --replace-all 'credential.https://github.com.helper' '!'"$(which gh) auth git-credential"
-    git config --global --replace-all 'credential.https://gist.github.com.helper' '!'"$(which gh) auth git-credential"
+    git config --global --replace-all 'credential.https://github.com.helper' ''
+    git config --global --add 'credential.https://github.com.helper' '!gh auth git-credential'
+    git config --global --replace-all 'credential.https://gist.github.com.helper' ''
+    git config --global --add 'credential.https://gist.github.com.helper' '!gh auth git-credential'
 fi
-
-# Speech to Text
-sudo nala install -y vulkan-tools
-curl -fsSL https://anoma.ly/hex/install-linux.sh | sh
-hex
-
-# Hermes
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --skip-setup
 
 BLOAT_SNAP=(
     "thunderbird" "firefox"
@@ -117,11 +106,10 @@ sudo snap remove --purge "${BLOAT_SNAP[@]}"
 sudo nala purge -y "${BLOAT_SNAP[@]}"
 
 BLOAT_APT=(
-    "libreoffice*"
-    "gnome-calculator"
-    "ptyxis" "deja-dup" "seahorse" "shotwell" "showtime"
+    "ed" "nano"
+    "ptyxis" "deja-dup" "seahorse" "shotwell" "showtime" "file-roller"
     "rhythmbox" "orca" "info" "simple-scan" "transmission-gtk"
-    "ed" "vim-common" "nano"
+    "libreoffice*" "gnome-calculator"
 )
 sudo nala purge -y "${BLOAT_APT[@]}"
 
@@ -129,8 +117,8 @@ sudo nala install --fix-broken -y
 source ../continual-reference/software_updater.zsh
 
 # Clean up
-rm -rf ~/.cache/*
 rm -f ~/{.bash*,.profile,.zshrc,.zcompdump}
+find ~/.cache -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 rm -rf ~/.mozilla
 
 read "?Address all other open windows & Press Enter to reboot and consolidate the installation..."
@@ -142,14 +130,4 @@ sudo shutdown -r now
 # ~/.config/emacs/bin/doom install
 # echo '# Doom Emacs
 # export PATH=$XDG_CONFIG_HOME/emacs/bin:$PATH' >> ~/.zprofile
-
-# # Ghostty
-# tag="$(latest_tag pkgforge-dev/ghostty-appimage)"
-# version="${tag#v}"
-# wget -O ghostty.AppImage "https://github.com/pkgforge-dev/ghostty-appimage/releases/download/$tag/Ghostty-$version-x86_64.AppImage"
-# app-manager install ./ghostty.AppImage
-
-# # LM Studio
-# wget -O lm-studio.AppImage 'https://lmstudio.ai/download/latest/linux/x64?format=AppImage'
-# app-manager install ./lm-studio.AppImage
 

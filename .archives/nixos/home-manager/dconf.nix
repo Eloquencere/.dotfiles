@@ -17,49 +17,48 @@ in
   dconf = {
     enable = true;
     settings = {
-      "org/gnome/settings-daemon/plugins/color" = {
-        night-light-enabled = true;
-        night-light-temperature = lib.gvariant.mkUint32 3389;
-        night-light-schedule-automatic = false;
-        night-light-schedule-from = 0.0; # Always enabled
-        night-light-schedule-to = 0.0;
-      };
+      # "org/gnome/settings-daemon/plugins/color" = {
+      #   night-light-enabled = true;
+      #   night-light-temperature = lib.gvariant.mkUint32 3389;
+      #   night-light-schedule-automatic = false;
+      #   night-light-schedule-from = 0.0; # Always enabled
+      #   night-light-schedule-to = 0.0;
+      # };
 
-      "org/gnome/desktop/interface" = {
-        text-scaling-factor     = 1.25;
-        cursor-size = gv.mkInt32 36;
+      # "org/gnome/desktop/interface" = {
+      #   text-scaling-factor     = 1.25;
+      #   cursor-size = gv.mkInt32 36;
+      #
+      #   show-battery-percentage = true;
+      # };
 
-        show-battery-percentage = true;
-      };
+      # "org/gnome/nautilus/preferences" = {
+      #   click-policy = "single";
+      # };
 
-      "org/gnome/nautilus/preferences" = {
-        click-policy = "single";
-      };
-
-
-      "org/gnome/desktop/break-reminders" = {
-        selected-breaks = ["eyesight"];
-      };
-
-      "org/gnome/desktop/break-reminders/eyesight" = {
-        # --- Time between breaks: 20 minutes (for now) ---
-        interval-seconds = lib.gvariant.mkUint32 1200;
-        # Short eyesight break: glance away ~20s (20-20-20)
-        duration-seconds = lib.gvariant.mkUint32 20;
-        # Snooze delay when you postpone a break
-        delay-seconds    = lib.gvariant.mkUint32 (5*60);
-
-        # --- Screen behaviour during a break ---
-        fade-screen = true;    # dim the screen for the break
-        lock-screen = false;   # do NOT lock the session
-        play-sound  = true;    # chime when the break finishes
-
-        # --- Notifications ---
-        notify          = true;  # notify when a break is due
-        notify-upcoming = false; # skip "upcoming" spam at a 5-min cadence
-        notify-overdue  = true;  # nag if a break is skipped/overdue
-        countdown       = false; # avoid a big full-screen overlay every 5 min
-      };
+      # "org/gnome/desktop/break-reminders" = {
+      #   selected-breaks = ["eyesight"];
+      # };
+      #
+      # "org/gnome/desktop/break-reminders/eyesight" = {
+      #   # --- Time between breaks: 20 minutes (for now) ---
+      #   interval-seconds = lib.gvariant.mkUint32 1200;
+      #   # Short eyesight break: glance away ~20s (20-20-20)
+      #   duration-seconds = lib.gvariant.mkUint32 20;
+      #   # Snooze delay when you postpone a break
+      #   delay-seconds    = lib.gvariant.mkUint32 (5*60);
+      #
+      #   # --- Screen behaviour during a break ---
+      #   fade-screen = true;    # dim the screen for the break
+      #   lock-screen = false;   # do NOT lock the session
+      #   play-sound  = true;    # chime when the break finishes
+      #
+      #   # --- Notifications ---
+      #   notify          = true;  # notify when a break is due
+      #   notify-upcoming = false; # skip "upcoming" spam at a 5-min cadence
+      #   notify-overdue  = true;  # nag if a break is skipped/overdue
+      #   countdown       = false; # avoid a big full-screen overlay every 5 min
+      # };
 
       "org/gnome/desktop/app-folders" = {
         folder-children = [ 

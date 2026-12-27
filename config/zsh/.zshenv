@@ -1,19 +1,11 @@
 # environment for all zsh invocations, runs for every zsh process (keep lean) (login, interactive, non-interactive)
 
-# Base XDG directories
-export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
-export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
-
 export skip_global_compinit=1
-export ZDOTDIR="${ZDOTDIR:-$XDG_CONFIG_HOME/zsh}"
 export ZINIT_HOME="$XDG_DATA_HOME/zinit/zinit.git"
 export TOOLS_HOME="$HOME/Tools"
+export HERMES_HOME="$HOME/.hermes"
 
-export EDITOR="nvim"
 export LEDGER_FILE="$HOME/Documents/Obsidian/Finances/finances.journal"
-
 export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
 export PERL_CPANM_HOME="$XDG_CACHE_HOME/cpanm"
 export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"

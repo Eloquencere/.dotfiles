@@ -1,13 +1,14 @@
 #!/bin/zsh
 
-# NOTE: Set hermes_home to $ZDG_DATA_HOME like the rest (before running)
+# Convert gui setup to declarative in some way
+# Switch to using long form of commands where possible/needed
+# NOTE: change these files to .sh
+# WARN: Set hermes_home to $XDG_DATA_HOME like the rest (before running)
 
 cd "$(dirname "${(%):-%x}")" # change to script location
 sudo -v
 
 echo "Welcome to the *Ubuntu 26.04 LTS* installer :)"
-
-install -d -m 755 ~/.config/autostart ~/.config/systemd/user ~/.config/environment.d
 
 gsettings set org.gnome.settings-daemon.plugins.power idle-dim false
 gsettings set org.gnome.desktop.session idle-delay 0
@@ -15,7 +16,7 @@ gsettings set org.gnome.desktop.background picture-uri-dark "file://$HOME/.dotfi
 gsettings set org.gnome.desktop.background picture-options 'zoom'
 
 sudo nala full-upgrade -y
-cd ~/.dotfiles/ && stow -v . && cd -
+cd ~/.dotfiles/ && stow config --target=~/.config --verbose=1 && cd -
 
 # Browser
 name='brave-browser'
@@ -75,7 +76,7 @@ sudo nala install --update -y onlyoffice-desktopeditors
 curl -sL https://raw.githubusercontent.com/retorquere/zotero-pkg/master/install.sh | sudo bash
 sudo nala install --update -y zotero
 
-# Tailscale
+# tailscale
 curl -fsSL https://tailscale.com/install.sh | sh
 
 # Mise
@@ -84,25 +85,21 @@ sudo nala install -y mise
 
 sudo add-apt-repository -y ppa:git-core/ppa
 
-APPLICATIONS_APT=(
-    "gdb" "valgrind" "strace"
-    "gnome-shell-extension-manager" "bleachbit"
+APPS_APT=(
+    "vulkan-tools"
+    "gdb" "valgrind" "strace" # C-compiler
     "ffmpeg"
-    # Virtual machine
+    "gnome-shell-extension-manager" "bleachbit"
     "virt-manager" "qemu-system-x86" "qemu-utils" "libvirt-daemon-system" "libvirt-clients" "bridge-utils"
-    # Data Recovery
-    "testdisk" "timeshift"
+    "testdisk" "timeshift" # Data Recovery
 )
-sudo nala install -y "${APPLICATIONS_APT[@]}"
-
-# Perf Improvement
-echo 'vm.swappiness=10' | sudo tee /etc/sysctl.d/99-swappiness.conf
+sudo nala install -y "${APPS_APT[@]}"
 
 sudo nala install -y gufw
 sudo ufw --force enable
+mkdir -p $HOME/Transfers/GSConnect
 sudo ufw allow 1714:1764/tcp
 sudo ufw allow 1714:1764/udp
-mkdir -p $HOME/Transfers/GSConnect
 
 # Only keep curr & prev versions of a snap pkg 
 sudo snap set system refresh.retain=2
@@ -116,12 +113,13 @@ sudo snap install "${OFFICE_SOFTWARE_SNAP[@]}"
 
 # Games
 echo 'ntsync' | sudo tee /etc/modules-load.d/ntsync.conf
-echo 'KERNEL=="ntsync", MODE="0660", TAG+="uaccess"' \
-  | sudo tee /etc/udev/rules.d/99-ntsync.rules
+echo 'SUBSYSTEM=="misc", KERNEL=="ntsync", MODE="0660", TAG+="uaccess"' \
+  | sudo tee /etc/udev/rules.d/70-ntsync.rules
 mkdir -p ~/Games/{Manual,Ryujinx}
+wget https://repo.steampowered.com/steam/archive/precise/steam_latest.deb
+sudo apt install ./steam_latest.deb
 GAMES_NALA=(
     gamemode
-    steam
     # # Optional
     # gnome-chess
     # gnome-sudoku
@@ -163,16 +161,16 @@ flatpak install --assumeyes flathub "${ADDITIONAL_APPS_FLATPAK[@]}"
 # Gradia
 flatpak install --assumeyes flathub be.alexandervanhee.gradia
 git clone https://github.com/AlexanderVanhee/gradia-capture.git && \
-cd gradia-capture && \
-./build.sh -i
-cd -
+cd gradia-capture && ./build.sh -i && cd -
 rm -rf gradia-capture
 
-# cpanminus pkg manager for perl - switch to nala
-sudo sh -c 'curl -fsSL https://cpanmin.us | perl - App::cpanminus'
-
 # Nixpkg manager
-sh <(curl --proto "=https" --tlsv1.2 -L https://nixos.org/nix/install) --daemon --yes
+curl -fsSL https://channels.nixos.org/nix-latest/nix-installer \
+  | sh -s -- install \
+    --no-confirm \
+    --enable-flakes \
+    # --extra-conf 'use-xdg-base-directories = true' \
+    --extra-conf 'auto-optimise-store = true'
 
 echo "This is the end of installer_1, run installer_2 after a reboot"
 sleep 2

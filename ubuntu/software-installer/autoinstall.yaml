@@ -2,37 +2,6 @@
 autoinstall:
   version: 1
 
-  interactive-sections:
-    - identity
-
-  identity:
-    hostname: dev-machine
-    realname: eloquencer
-    username: eloquencer
-    password: ""
-
-  timezone: America/New_York
-  locale: en_US.UTF-8
-  keyboard:
-    layout: us
-
-  network:
-    version: 2
-    renderer: NetworkManager
-    ethernets:
-      wired:
-        match:
-          name: "en*"
-        dhcp4: true
-        nameservers:
-          addresses:
-            - 1.1.1.2              # Cloudflare
-            - 2606:4700:4700::1112 # "
-            - 1.0.0.2              # "
-            - 2606:4700:4700::1002 # "
-            - 9.9.9.9              # Quad9
-            - 2620:fe::fe          # "
-
   # WARN: consider migrating to btrfs if ubuntu 28.04 still supports or LVM on ext4 for better paritioning user space stuff
   # Try the combination of btrfs & wisp extension (it removes the need for timeshift)
   storage:
@@ -92,6 +61,18 @@ autoinstall:
         device: root-format
         options: "noatime,errors=remount-ro"
 
+  interactive-sections:
+    - network
+    - identity
+
+  identity:
+    hostname: dev-machine
+    realname: eloquencer
+    username: eloquencer
+    password: ""
+
+  timezone: geoip
+
   source:
     id: ubuntu-desktop # Extended install
   drivers: # 3rd party Graphics & Wifi software
@@ -100,19 +81,23 @@ autoinstall:
   packages:
     - build-essential
     - pkg-config
-    - wl-clipboard
+    - ca-certificates # web stuff
     - libnss3-tools # certificate validation tools
     - libfuse2t64 # To run appimages
     - default-jre # To run .jar files
+    - wl-clipboard
+    - xclip
     - python3-nautilus
-    - jq
     - zsh
-    - curl # WARN: isn't this auto installed?
-    - git  # WARN: Same here
+    - git
     - stow
+    - curl
     - dos2unix
     - trash-cli
+    - 7zip
     - unrar
+    - unzip
+    - jq
     # Pkg managers
     - nala
     - flatpak
@@ -123,7 +108,36 @@ autoinstall:
 
     - curtin in-target -- flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
+    - curtin in-target -- sh -c 'printf "%s\n" "vm.swappiness=15" > /etc/sysctl.d/60-swappiness.conf'
+
+    - curtin in-target -- mkdir -p /etc/systemd/resolved.conf.d
+    - |
+      curtin in-target -- sh -c '
+        printf "%s\n" \
+          "[Resolve]" \
+          "Domains=~." \
+          "DNS=1.1.1.2 2606:4700:4700::1112 1.0.0.2 2606:4700:4700::1002 9.9.9.9 2620:fe::fe 149.112.112.112 2620:fe::9" \
+          > /etc/systemd/resolved.conf.d/60-dns.conf
+      '
+
+    - curtin in-target -- mkdir -p /etc/environment.d
+
+    - |
+      curtin in-target -- sh -c '
+        printf "%s\n" \
+          "XDG_CONFIG_HOME=\${XDG_CONFIG_HOME:-\$HOME/.config}" \
+          "XDG_CACHE_HOME=\${XDG_CACHE_HOME:-\$HOME/.cache}" \
+          "XDG_DATA_HOME=\${XDG_DATA_HOME:-\$HOME/.local/share}" \
+          "XDG_STATE_HOME=\${XDG_STATE_HOME:-\$HOME/.local/state}" \
+          > /etc/environment.d/60-xdg-dirs.conf
+      '
+
     - curtin in-target -- usermod -s /usr/bin/zsh eloquencer
 
-  shutdown: poweroff
+    - |
+      curtin in-target -- sh -c '
+        printf "%s\n" "ZDOTDIR=\${XDG_CONFIG_HOME:-\$HOME/.config}/zsh" \
+          > /etc/environment.d/70-zsh.conf
+      '
 
+  shutdown: poweroff # WARN: change to 'reboot' on the real thing

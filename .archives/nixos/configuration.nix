@@ -39,7 +39,7 @@ in
   documentation.nixos.enable = false;
 
   # hardware.enableAllFirmware = true;
-  # services.fwupd.enable = true;
+  services.fwupd.enable = false;
   hardware = {
       # cpu.amd.updateMicrocode = true;
       graphics = {
@@ -79,15 +79,15 @@ in
 
   boot = {
     supportedFilesystems = [ "exfat" "ntfs" ];
-    consoleLogLevel = 3;
     kernelParams = [
       # Silent boot
       "quiet"
+      "loglevel=3"
       "udev.log_level=3"
       "vt.global_cursor_default=0"
-      "systemd.show_status=false"
-      "rd.systemd.show_status=false"
       "rd.udev.log_level=3"
+      "rd.systemd.show_status=false"
+      # "systemd.show_status=false"
       # "amd_pstate=active"
     ];
     tmp.cleanOnBoot = true;
@@ -114,8 +114,6 @@ in
     SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0403", ATTR{manufacturer}=="Xilinx", MODE:="0660", GROUP:="dialout"
   '';
 
-  time.timeZone = "America/New_York";
-  i18n.defaultLocale = "en_US.UTF-8";
   services.resolved.enable = true;
   networking = {
     hostName = "dev-machine";
