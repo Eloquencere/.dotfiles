@@ -32,10 +32,6 @@ tag="$(latest_tag TibixDev/winboat)"
 wget -O winboat.AppImage "https://github.com/TibixDev/winboat/releases/download/$tag/winboat-${tag#v}-x86_64.AppImage"
 app-manager install ./winboat.AppImage
 
-# LM Studio
-wget -O lm-studio.AppImage 'https://lmstudio.ai/download/latest/linux/x64?format=AppImage'
-app-manager install ./lm-studio.AppImage
-
 # GUI setup
 open .gui_instructions.txt
 
@@ -140,12 +136,6 @@ rm -rf ~/.mozilla
 read "?Address all other open windows & Press Enter to reboot and consolidate the installation..."
 sudo shutdown -r now
 
-# # Auto-cpufreq
-# git clone https://github.com/AdnanHodzic/auto-cpufreq.git
-# cd auto-cpufreq/ && sudo ./auto-cpufreq-installer
-# cd .. && rm -rf auto-cpufreq
-# sudo auto-cpufreq --install
-
 # # Doom Emacs
 # sudo nala install -y emacs-gtk
 # git clone --depth 1 https://github.com/doomemacs/doomemacs ~/.config/emacs
@@ -158,4 +148,8 @@ sudo shutdown -r now
 # version="${tag#v}"
 # wget -O ghostty.AppImage "https://github.com/pkgforge-dev/ghostty-appimage/releases/download/$tag/Ghostty-$version-x86_64.AppImage"
 # app-manager install ./ghostty.AppImage
+
+# # LM Studio
+# wget -O lm-studio.AppImage 'https://lmstudio.ai/download/latest/linux/x64?format=AppImage'
+# app-manager install ./lm-studio.AppImage
 

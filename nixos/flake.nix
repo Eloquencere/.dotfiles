@@ -19,7 +19,15 @@
   let
     system = "x86_64-linux";
 
-    pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
+    pkgs = import nixpkgs {
+      inherit system;
+      config = {
+        allowUnfree = true;
+        permittedInsecurePackages = [
+          "firefox-esr-140-bin-unwrapped-140.17.0esr"
+        ];
+      };
+    };
     unstable = import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
     appManager = app-manager.packages.${system}.default;
   in

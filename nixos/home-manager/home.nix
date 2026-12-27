@@ -15,15 +15,24 @@
   };
   
   home.packages = with pkgs; [
+    # Terminal
     starship atuin zoxide
-    eza fd bat ripgrep duf delta tree-sitter
-    fzf croc
-    rclone
-    gh lazygit
+    # CLI
+    eza fd bat ripgrep duf delta fzf
+    croc gh lazygit tio
+    mise
+    # Documentation
     tlrc cheat
     doxygen natural-docs
     hledger
-    tio mise
+    # Online accounts
+    rclone
+    # Apps
+    zotero notion-app-enhanced obsidian
+    drawio anki-bin discord kicad
+    # Editors
+    vscode tree-sitter
+
     
     # # optional
     # lazydocker

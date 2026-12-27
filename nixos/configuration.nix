@@ -3,7 +3,7 @@
 # A distrobox session needs to be started in the first due to nix's non standard file system
 # Underwhelming hyprland experience as xilinx doesn't render well & the font is broken
 # Defaulting to Gnome brings me back to ubuntu, but ubuntu's gnome is configured well, meaning more time to invest in nix to make it match
-# Distrobox setup inherits tools from nix so stuff like rustup might break without warning
+# surfshark, notion  is not there, rust desk takes a long time to compile
 # Pros
 # Boot is fast & everything is customizable, best for gaming
 # config.nix is the best way to go about stuff
@@ -143,7 +143,6 @@ in
   };
 
   systemd.sleep.settings.Sleep = {
-    AllowSuspend = "no";
     AllowHibernation = "no";
     AllowHybridSleep = "no";
     AllowSuspendThenHibernate = "no";
@@ -223,6 +222,9 @@ in
       BraveStatsPingEnabled = false;
     };
   };
+  xdg.mime.defaultApplications = {
+    "x-scheme-handler/mailto" = "brave-browser.desktop";
+  };
   programs.virt-manager.enable = true;
   virtualisation = {
     spiceUSBRedirection.enable = true;
@@ -254,13 +256,14 @@ in
     python3 pkg-config gnumake gcc gdb valgrind strace
     yaru-theme wl-clipboard xclip
     # Apps
-    mission-center vlc gnome-extension-manager
-    qalculate-gtk ghostty distrobox gradia appManager
+    mission-center vlc gnome-extension-manager onlyoffice-desktopeditors
+    qalculate-gtk ghostty distrobox gradia appManager drawy
+    pika-backup epsonscan2
     # CLI
     git stow trash-cli dos2unix
     btop unrar unzip ffmpeg
     # Virtualisation
-    vulkan-tools wineWow64Packages.waylandFull
+    vulkan-tools wineWow64Packages.waylandFull ryubing
     # Extensions
     gnomeExtensions.dash-to-dock app-grid-icon
     gnomeExtensions.desktop-icons-ng-ding
@@ -277,10 +280,20 @@ in
   environment.sessionVariables = {
     TERMINAL = "ghostty";
   };
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "ghostty";
+  };
 
   programs.dconf.profiles.user.databases = [
     {
       settings = {
+        "org/gnome/settings-daemon/plugins/power" = {
+          sleep-inactive-ac-type = "suspend";
+          sleep-inactive-ac-timeout = lib.gvariant.mkInt32 300;
+          sleep-inactive-battery-type = "suspend";
+          sleep-inactive-battery-timeout = lib.gvariant.mkInt32 300;
+        };
         "org/gnome/settings-daemon/plugins/media-keys" = {
           custom-keybindings = [
             "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
