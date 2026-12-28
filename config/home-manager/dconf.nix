@@ -3,16 +3,16 @@ let
   gv = lib.hm.gvariant;
 
   mkEntry = id: pos:
-  gv.mkDictionaryEntry [
-    id
-    (gv.mkVariant [
-      (gv.mkDictionaryEntry [ "position" (gv.mkVariant (gv.mkUint32 pos)) ])
-    ])
-  ];
+    gv.mkDictionaryEntry [
+      id
+      (gv.mkVariant [
+        (gv.mkDictionaryEntry [ "position" (gv.mkVariant (gv.mkUint32 pos)) ])
+      ])
+    ];
 
   # Turn a list of IDs into one "page" (positions 0..n-1)
   mkPage = ids:
-  builtins.genList(i: mkEntry (builtins.elemAt ids i) i)(builtins.length ids);
+    builtins.genList(i: mkEntry (builtins.elemAt ids i) i)(builtins.length ids);
 
   mkFolder = name: apps: { inherit name apps; translate = false; };
 in
@@ -29,16 +29,16 @@ in
       };
 
       "org/gnome/desktop/interface" = {
-        accent-color            = "blue";
-        color-scheme            = "prefer-dark";
-        icon-theme              = "Yaru-blue-dark";
-        gtk-theme               = "Yaru-blue-dark";
+        accent-color = "blue";
+        color-scheme = "prefer-dark";
+        icon-theme = "Yaru-blue-dark";
+        gtk-theme = "Yaru-blue-dark";
 
-        text-scaling-factor     = 1.25;
-        cursor-size             = 36;
+        text-scaling-factor = 1.25;
+        cursor-size = 36;
 
         show-battery-percentage = true;
-        clock-show-weekday      = true;
+        clock-show-weekday = true;
       };
       "org/gnome/desktop/datetime" = {
         automatic-timezone = true;
@@ -114,6 +114,13 @@ in
         auto-hide-search = true;
       };
 
+      "org/gnome/shell/extensions/Bluetooth-Battery-Meter" = {
+        popup-in-quick-settings = false;
+        enable-battery-level-icon = false;
+        enable-battery-level-text = true;
+        indicator-type = 0;
+      };
+
       "org/gnome/shell/extensions/just-perfection" = {
         activities-button = true; # set to false, when using space-bar
         keyboard-layout = false;
@@ -131,13 +138,6 @@ in
 
       "org/gnome/shell/extensions/advanced-alt-tab-window-switcher" = {
         switcher-popup-monitor = 3;
-      };
-
-      "org/gnome/shell/extensions/Bluetooth-Battery-Meter" = {
-        popup-in-quick-settings = false;
-        enable-battery-level-icon = false;
-        enable-battery-level-text = true;
-        indicator-type = 0;
       };
 
       "org/gnome/shell/extensions/blur-my-shell/appfolder" = {
