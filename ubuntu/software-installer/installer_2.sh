@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit # change directory to script location
-sudo -v
+sudo --validate
 
 latest_tag() {
     local repo="$1"
     curl -fsSL -H 'Accept: application/vnd.github+json' \
         "https://api.github.com/repos/$repo/releases/latest" \
-        | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1
+        | sed --quiet 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head --lines=1
 }
 
 # AppManager
@@ -21,13 +21,13 @@ curl -fsSLo winboat.AppImage "https://github.com/TibixDev/winboat/releases/downl
 app-manager install ./winboat.AppImage
 
 # GUI setup
-open .gui_instructions.txt
+open gui_instructions.txt
 
 # KiCAD
 tag="$(latest_tag KiCad/kicad-source-mirror)"
 version="${tag#v}"
 version="${version%.*}"
-sudo add-apt-repository --yes "ppa:kicad/kicad-$version-releases"
+sudo add-apt-repository -y "ppa:kicad/kicad-$version-releases"
 sudo nala install --install-recommends -y kicad
 
 tag="$(latest_tag subhra74/xdm)"
@@ -42,12 +42,12 @@ rm -f ./xdm-app.deb
 nix run github:nix-community/home-manager/release-26.05 -- switch # WARN: upgrade
 
 # Kanata (home-mngr) setup
-sudo groupadd -f uinput
+sudo groupadd --force uinput
 echo 'KERNEL=="uinput", MODE="0660", GROUP="uinput", OPTIONS+="static_node=uinput"' \
   | sudo tee /etc/udev/rules.d/99-uinput.rules
 sudo udevadm control --reload-rules
 sudo udevadm trigger
-sudo usermod -aG input,uinput "$USER"
+sudo usermod --append --groups input,uinput "$USER"
 
 # Mise
 mise trust; mise install
@@ -118,11 +118,11 @@ sudo nala install --fix-broken -y
 
 # Clean up
 rm -f ~/{.bash*,.profile,.zshrc,.zcompdump,.zprofile}
-find ~/.cache -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 rm -rf ~/{.atuin,.mozilla}
+find ~/.cache -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 
 read -r -p "Address all other open windows & Press Enter to reboot and consolidate the installation..."
-sudo shutdown -r now
+sudo shutdown --reboot now
 
 # # Doom Emacs
 # sudo nala install -y emacs-gtk

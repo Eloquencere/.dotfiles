@@ -15,49 +15,20 @@
   - Wiggle - No support
   - CHC-E
   - Quick Settings Tweaks - No support
-  - Space Bar
-  - dynamic music pill
   - Removable Drive Menu
   - Forge (Tiling Manager) - No support
   - V-Shell
   - Open bar
+  - dynamic music pill
 
 - Manual setup
   - GNOME
     - [ ] Settings -> Displays -> Enable Variable Refresh Rate (VRR)
-    - [ ] Enable bug reporting
-      $ sudo cp /etc/apport/crashdb.conf /etc/apport/crashdb.conf.bak && sudo sed -i 's/databases\["ubuntu"\]\["problem_types"\] = \["Bug", "Package"\]/databases["ubuntu"]["problem_types"] = ["Bug", "Package", "Crash"]/' /etc/apport/crashdb.conf
-    - [ ] Settings -> Network
-      - Enter the DNS address list in `autoinstall.yaml`
     - [ ] Settings -> Online Accounts. Cloud storage service provider in nautilus
   - [ ] Brave
     - Settings -> Sync accounts from your old machine
     - Settings -> System -> Upgrade to Brave Origin.
     - Settings -> Brave Origin -> Features - Enable "Tor", "Wayback Machine"
-  - [ ] Setup timeshift (https://www.xda-developers.com/timeshift-saved-my-linux-install-after-i-broke-it)
-    - Take 1 snapshot every 2-3 days
-  - [ ] Setup GSConnect & KDEconnect
-  - [ ] Setup VSCode (GitHub account)
-  - [ ] Hermes: some tools aren't setup properly, make it locate & fix any issues
-    $ hermes doctor --fix
-  - [ ] Opencode (need tailscale on mobile)
-    $ sudo tailscale up
-    $ sudo tailscale set --operator=$USER
-    $ sudo ufw status verbose
-    $ sudo ufw allow in on tailscale0
-    $ opencode service set remote false
-    $ opencode service set hostname "$(tailscale ip -4)"
-    $ opencode service start
-    $ opencode pair
-    $ ## To stop everything ##
-    $ opencode service stop
-    $ opencode service unset hostname
-    $ sudo tailscale down
-    $ sudo systemctl disable --now tailscaled
-  - [ ] Zotero - Go, Edit -> Settings -> Advanced
-    - Set the data dir to ~/Documents/Zotero
-    - Allow other applications to communicate with Zotero
-    - Tell Hermes - "set up zotero-cli for me"
   - [ ] AppManager
     - set repo url (for updates) for - winboat
     - remove from path for - winboat, lm-studio
@@ -69,16 +40,8 @@
       - Download list -> Classic
     - Advanced
       - Launch at login -> no
-  - [ ] Winboat
-    - Install Windows 10 LTSC 2021
-    - Allocate >= 8GB RAM & >= 2 cores & >= 100GB storage
-    - Sharing home folder with linux is questionable
-    - Disable autostart container
-    - Disable animations
-  - [ ] Anki Add-ons
-    - Disable live mathjax rendering in the editor window
-    - Scale Images - ankiweb.net/shared/info/1312865748
-    - Editor Live Preview - https://ankiweb.net/shared/info/1960039667
+  - [ ] timeshift (https://www.xda-developers.com/timeshift-saved-my-linux-install-after-i-broke-it)
+    - Take 1 snapshot every 2-3 days
   - [ ] Pika Backup
     $ rclone config # & press n
         name> onedrive
@@ -101,10 +64,43 @@
     $ rclone check ~/Backups/pika "onedrive:Dev-Hub/Workspace-Backups/pika-lnx-bkp" --size-only # verify the restore
     - Add the backup list of folders from [migration.txt]
     - Schedule: Backup daily (17:00), Keep some archives
+  - [ ] Setup VSCode (GitHub account)
+  - [ ] Setup GSConnect & KDEconnect
+  - [ ] Zotero - Go, Edit -> Settings -> Advanced
+    - Set the data dir to ~/Documents/Zotero
+    - Allow other applications to communicate with Zotero
+    - Tell Hermes - "set up zotero-cli for me"
+  - [ ] Anki Add-ons
+    - Disable live mathjax rendering in the editor window
+    - Scale Images - ankiweb.net/shared/info/1312865748
+    - Editor Live Preview - https://ankiweb.net/shared/info/1960039667
+  - [ ] Opencode (need tailscale on mobile)
+    $ sudo tailscale up
+    $ sudo tailscale set --operator=$USER
+    $ sudo ufw status verbose
+    $ sudo ufw allow in on tailscale0
+    $ opencode service set remote false
+    $ opencode service set hostname "$(tailscale ip -4)"
+    $ opencode service start
+    $ opencode pair
+    $ ## To stop everything ##
+    $ opencode service stop
+    $ opencode service unset hostname
+    $ sudo tailscale down
+    $ sudo systemctl disable --now tailscaled
+  - [ ] Winboat
+    - Install Windows 10 LTSC 2021
+    - Allocate >= 8GB RAM & >= 2 cores & >= 100GB storage
+    - Sharing home folder with linux is questionable
+    - Disable autostart container
+    - Disable animations
 (Optional)
+  - [ ] Hermes: some tools aren't setup properly, make it locate & fix any issues
+    $ hermes doctor --fix
+  - [ ] Enable bug reporting
+    $ sudo cp /etc/apport/crashdb.conf /etc/apport/crashdb.conf.bak && sudo sed --in-place 's/databases\["ubuntu"\]\["problem_types"\] = \["Bug", "Package"\]/databases["ubuntu"]["problem_types"] = ["Bug", "Package", "Crash"]/' /etc/apport/crashdb.conf
   - Install ClamAV (Anti-Virus) - youtube.com/watch?v=fCAvpFB5x6g
   - Comic book reader - Komikku or Foliage
-  - For mouse scroll wheel issues - sudo nala install imwheel
 
   - For AMDGPU issues
     printf '%s\n' 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT amdgpu.dcdebugmask=0x410"' \

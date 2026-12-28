@@ -29,7 +29,7 @@ echo "Update Lazy plugins & Mason, restart your machine"
 
 # fwupdmgr refresh --force && fwupdmgr update -y
 
-# # XDM 9 (deb only: no apt repo, snap or flatpak to upgrade it, so poll GitHub releases)
+## XDM 9 (deb only: no apt repo, snap or flatpak to upgrade it, so poll GitHub releases)
 # xdm_tag="$(curl -fsSL -H 'Accept: application/vnd.github+json' \
 #   https://api.github.com/repos/subhra74/xdm/releases/latest \
 #   | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)"

@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 
-# Convert gui setup to declarative in some way
-# Switch to using long form of commands where possible/needed
-# WARN: Set hermes_home to $XDG_DATA_HOME like the rest (before running)
-
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit # change to script location
-sudo -v
+sudo --validate
 
 echo "Welcome to the *Ubuntu 26.04 LTS* installer :)"
 
@@ -15,8 +11,8 @@ gsettings set org.gnome.desktop.background picture-uri-dark "file://$HOME/.dotfi
 gsettings set org.gnome.desktop.background picture-options 'zoom'
 
 sudo nala full-upgrade -y
-stow --dir="$HOME/.dotfiles" config --target="$HOME/.config" --verbose=1
-install -d -m 755 "$HOME/.local/bin"
+stow config --dir="$HOME/.dotfiles" --target="$HOME/.config" --verbose=1
+install --directory --mode=755 "$HOME/.local/bin"
 
 # Browser
 name='brave-browser'
@@ -47,10 +43,10 @@ printf '%s\n' \
   'Signed-By: /etc/apt/keyrings/docker.asc' \
   | sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null
 sudo nala install --update -y docker-ce docker-ce-cli containerd.io docker-compose-plugin freerdp3-x11
-sudo usermod -aG docker "$USER"
+sudo usermod --append --groups docker "$USER"
 
 # VSCode
-curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes -o /usr/share/keyrings/microsoft.gpg
+curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor --yes --output /usr/share/keyrings/microsoft.gpg
 printf '%s\n' \
   'Types: deb' \
   'URIs: https://packages.microsoft.com/repos/code' \
@@ -62,7 +58,7 @@ printf '%s\n' \
 sudo nala install --update -y code
 
 # OnlyOffice
-curl -fsSL https://download.onlyoffice.com/GPG-KEY-ONLYOFFICE | sudo gpg --dearmor --yes -o /usr/share/keyrings/onlyoffice.gpg
+curl -fsSL https://download.onlyoffice.com/GPG-KEY-ONLYOFFICE | sudo gpg --dearmor --yes --output /usr/share/keyrings/onlyoffice.gpg
 printf '%s\n' \
   'Types: deb' \
   'URIs: https://download.onlyoffice.com/repo/debian' \
@@ -173,7 +169,7 @@ sleep 2
 
 # # Wine
 # sudo mkdir -pm755 /etc/apt/keyrings
-# curl -fsSL https://dl.winehq.org/wine-builds/winehq.key | sudo gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key -
+# curl -fsSL https://dl.winehq.org/wine-builds/winehq.key | sudo gpg --dearmor --output /etc/apt/keyrings/winehq-archive.key -
 # sudo curl -fsSLo /etc/apt/sources.list.d/winehq-resolute.sources https://dl.winehq.org/wine-builds/ubuntu/dists/resolute/winehq-resolute.sources
 # sudo nala update
 # sudo nala install -y --install-recommends winehq-stable
@@ -194,5 +190,4 @@ sleep 2
 # No release file (On 26.04)
 # sudo add-apt-repository -y ppa:ubuntuhandbook1/vlc
 # sudo add-apt-repository -y ppa:teejee2008/timeshift
-# sudo add-apt-repository -y ppa:ubuntuhandbook1/transmission
 

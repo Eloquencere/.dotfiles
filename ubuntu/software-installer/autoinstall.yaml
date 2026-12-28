@@ -73,10 +73,8 @@ autoinstall:
 
   timezone: geoip
 
-  source:
-    id: ubuntu-desktop # Extended install
-  drivers: # 3rd party Graphics & Wifi software
-    install: true
+  source: { id: ubuntu-desktop } # Extended install
+  drivers: { install: true } # 3rd party Graphics & Wifi software
 
   packages:
     - build-essential
@@ -104,8 +102,9 @@ autoinstall:
   updates: all
 
   late-commands:
+    - curtin in-target -- bash -c "add-apt-repository -y ppa:git-core/ppa"
+
     - curtin in-target -- bash -c "dpkg --add-architecture i386; apt-get update"
-    - curtin in-target -- bash -c "add-apt-repository --yes ppa:git-core/ppa"
 
     - curtin in-target -- flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
@@ -130,7 +129,6 @@ autoinstall:
       '
 
     - curtin in-target -- mkdir -p /etc/environment.d
-
     - |
       curtin in-target -- sh -c '
         printf "%s\n" \
@@ -141,8 +139,7 @@ autoinstall:
           > /etc/environment.d/60-xdg-dirs.conf
       '
 
-    - curtin in-target -- usermod -s /usr/bin/zsh eloquencer
-
+    - curtin in-target -- usermod --shell /usr/bin/zsh eloquencer
     - |
       curtin in-target -- sh -c '
         printf "%s\n" "ZDOTDIR=\${XDG_CONFIG_HOME:-\$HOME/.config}/zsh" \

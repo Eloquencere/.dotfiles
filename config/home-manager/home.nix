@@ -19,7 +19,7 @@
     dates = "weekly";
   };
   home.activation.homeManagerPrune = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run ${pkgs.nix}/bin/nix-env --profile "$HOME/.local/state/nix/profiles/home-manager" --delete-generations +5
+    run ${pkgs.nix}/bin/nix-env --profile "${config.xdg.stateHome}/nix/profiles/home-manager" --delete-generations +5
   '';
 
   # Nerd Fonts for terminal icons (Starship, etc.)
@@ -56,6 +56,7 @@
     STARSHIP_CONFIG = "${config.xdg.configHome}/starship/starship.toml";
     ATUIN_HOME = "${config.xdg.dataHome}/atuin";
     ATUIN_CONFIG_DIR = "${config.xdg.configHome}/atuin";
+    LEDGER_FILE = "${config.xdg.userDirs.documents}/Obsidian/Finances/finances.journal";
   };
 
   systemd.user.services.kanata = {

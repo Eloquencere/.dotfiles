@@ -10,15 +10,16 @@
     - Exclude ~/{Desktop/Lappy}
   - [ ] Manual paths
     - ~/{Downloads,Transfers,Videos}
-    - Hermes: memories/,skills/,terminal-sessions/,sessions/,config.yaml,.env
-    - Hermes: hermes uninstall <something> then, copy that dir
+    - Hermes: hermes backup --output "$HOME/hermes-before-xdg.zip"
+      <incomplete>
     (Optional)
     - Game save data like Rocket League replays
-- [ ] Backup every Brave profile to other devices & confirm if things like bookmarks still work
+  - [ ] Brave profiles
+    - Check if stuff like bookmarks still work
 
 
 - Loading autoinstall.yaml
-  - Check serving machine's IP via: hostname -I
+  - Check serving machine's IP via: hostname --all-ip-addresses
   - Initiate LAN transfer via:      python3 -m http.server <port>
       - Ensure that your firewall is not blocking <port>
   - Access from the yaml file as - http://<host-ip>:<port>/autoinstall.yaml
