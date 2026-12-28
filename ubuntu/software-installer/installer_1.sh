@@ -79,6 +79,7 @@ sudo nala install -y mise
 # tailscale
 curl -fsSL https://tailscale.com/install.sh | sh
 
+
 APPS_APT=(
     "gdb" "valgrind" "strace" # C-compiler
     "vulkan-tools" "ffmpeg"
@@ -94,9 +95,13 @@ mkdir -p "$HOME/Transfers/GSConnect"
 sudo ufw allow 1714:1764/tcp
 sudo ufw allow 1714:1764/udp
 
-# Only keep curr & prev versions of a snap pkg 
-sudo snap set system refresh.retain=2
+# EDA tools
+sudo snap install logisim-evolution-snapcraft
+sudo nala install -y cpanm
+cpanm --sudo Verilog::Std
+../continual-reference/fetch-oss-cad-suite.sh
 
+sudo snap set system refresh.retain=2 # Keep curr & prev versions of a snap pkg 
 OFFICE_SOFTWARE_SNAP=(
     "notion-desktop" # Not available elsewhere
     "surfshark"      # kill switch not in flatpak

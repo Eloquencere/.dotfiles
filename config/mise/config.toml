@@ -69,9 +69,13 @@ CODEX_HOME = "${XDG_DATA_HOME:-$HOME/.local/share}/codex"
 
 # USEFUL_PIP_PKGS=(
 #     "pyslang" # code generation
+#     "xilinx-language-server"
 #     "cocotb" "cocotb-bus" "cocotb-coverage" "cocotb-test" "cocotb-vivado" "pyuvm"
+#     https://github.com/cocotb/cocotb/wiki/Further-Resources#extension-modules-cocotbext
+#
 #     "icecream" "loguru" # for debugging
 #     "colorama" "pyfiglet" # presentation
+#     "drawpyo" "python-statemachine[diagrams,io]" # diagrams
 #     "dash" "plotly" "seaborn" # data representation and calculation
 #     "fireducks" "xarray" "openpyxl" "polars"
 #     "numpy" "scipy" "pillow"

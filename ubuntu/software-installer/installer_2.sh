@@ -36,9 +36,6 @@ curl -fsSLo xdm-app.deb \
 sudo nala install -y ./xdm-app.deb
 rm -f ./xdm-app.deb
 
-./hdl_essentials.sh
-../continual-reference/fetch-oss-cad-suite.sh
-
 nix run github:nix-community/home-manager/release-26.05 -- switch # WARN: upgrade
 
 # Kanata (home-mngr) setup
@@ -48,6 +45,7 @@ echo 'KERNEL=="uinput", MODE="0660", GROUP="uinput", OPTIONS+="static_node=uinpu
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 sudo usermod --append --groups input,uinput "$USER"
+sudo usermod --append --groups dialout "$USER" # tio
 
 # Mise
 mise trust; mise install
