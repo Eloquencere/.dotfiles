@@ -7,8 +7,9 @@ sudo snap refresh
 app-manager --update-all
 flatpak update --assumeyes; flatpak uninstall --unused --delete-data --assumeyes
 
-nix flake update nixpkgs nixpkgs-unstable
-home-manager switch
+hm_flake="$XDG_CONFIG_HOME/home-manager"
+nix flake update nixpkgs nixpkgs-unstable --flake "$hm_flake"
+home-manager switch --flake "$hm_flake"
 nix-collect-garbage
 
 mise upgrade && mise cache clear && mise prune -y
@@ -28,8 +29,6 @@ echo "Update Lazy plugins & Mason, restart your machine"
 # uv cache prune
 # ./fetch-oss-cad-suite.sh
 
-# fwupdmgr refresh --force && fwupdmgr update -y
-
 ## XDM 9 (deb only: no apt repo, snap or flatpak to upgrade it, so poll GitHub releases)
 # xdm_tag="$(curl -fsSL -H 'Accept: application/vnd.github+json' \
 #   https://api.github.com/repos/subhra74/xdm/releases/latest \
@@ -43,3 +42,5 @@ echo "Update Lazy plugins & Mason, restart your machine"
 #     sudo nala install -y /tmp/xdm-app.deb
 #     rm -f /tmp/xdm-app.deb
 # fi
+
+# fwupdmgr refresh --force && fwupdmgr update -y
