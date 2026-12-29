@@ -11,6 +11,11 @@ export TOOLS_HOME="$HOME/Tools"
 typeset -U path
 path=("$HOME/.local/bin" $path)
 
+# Home Manager session variables (LOCALE_ARCHIVE, etc.)
+if [[ -r "${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/etc/profile.d/hm-session-vars.sh" ]]; then
+    source "${XDG_STATE_HOME:-$HOME/.local/state}/nix/profile/etc/profile.d/hm-session-vars.sh"
+fi
+
 if [[ -r "$ZDOTDIR/personal/zshenv.zsh" ]]; then
     source "$ZDOTDIR/personal/zshenv.zsh"
 fi

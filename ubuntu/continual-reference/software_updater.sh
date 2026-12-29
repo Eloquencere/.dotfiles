@@ -9,6 +9,7 @@ flatpak update --assumeyes; flatpak uninstall --unused --delete-data --assumeyes
 
 nix flake update nixpkgs nixpkgs-unstable
 home-manager switch
+nix-collect-garbage
 
 mise upgrade && mise cache clear && mise prune -y
 pip install --upgrade pip && pip cache purge

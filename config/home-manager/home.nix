@@ -1,7 +1,7 @@
 { config, pkgs, unstable, lib, username, ... }:
 {
   imports = [
-    ./dconf.nix
+    ./gnome.nix
   ];
 
   programs.home-manager.enable = true;
@@ -13,11 +13,6 @@
   news.display = "silent";
 
   nix.assumeXdg = true;
-  nix.gc = {
-    persistent = true;
-    automatic = true;
-    dates = "weekly";
-  };
   home.activation.homeManagerPrune = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${pkgs.nix}/bin/nix-env --profile "${config.xdg.stateHome}/nix/profiles/home-manager" --delete-generations +5
   '';
