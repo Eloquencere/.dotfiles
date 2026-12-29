@@ -2,7 +2,7 @@
 
 export skip_global_compinit=1
 
-export HERMES_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/hermes"
+export HERMES_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/hermes" # WARN: this was a bad idea
 export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
 export PERL_CPANM_HOME="$XDG_CACHE_HOME/cpanm"
 export TOOLS_HOME="$HOME/Tools"

@@ -2,8 +2,6 @@
 autoinstall:
   version: 1
 
-  # WARN: consider migrating to btrfs if ubuntu 28.04 still supports or LVM on ext4 for better paritioning user space stuff
-  # Try the combination of btrfs & wisp extension (it removes the need for timeshift)
   storage:
     config:
       - id: disk0
@@ -74,8 +72,8 @@ autoinstall:
   timezone: geoip
 
   source: { id: ubuntu-desktop } # Extended install
-  drivers: { install: true } # 3rd party Graphics & Wifi software
-
+  drivers: { install: true } # 3rd party Graphics & Wifi
+  updates: all
   packages:
     - build-essential
     - pkg-config
@@ -83,9 +81,9 @@ autoinstall:
     - libnss3-tools # certificate validation tools
     - libfuse2t64 # To run appimages
     - default-jre # To run .jar files
+    - python3-nautilus
     - wl-clipboard
     - xclip
-    - python3-nautilus
     - zsh
     - git
     - stow
@@ -99,7 +97,6 @@ autoinstall:
     # Pkg managers
     - nala
     - flatpak
-  updates: all
 
   late-commands:
     - curtin in-target -- bash -c "add-apt-repository -y ppa:git-core/ppa"
@@ -108,6 +105,7 @@ autoinstall:
 
     - curtin in-target -- flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
+    - curtin in-target -- sh -c 'printf "%s\n" "vm.swappiness=15" > /etc/sysctl.d/60-swappiness.conf'
     - |
       curtin in-target -- sh -c '
         printf "%s\n" \
@@ -116,7 +114,6 @@ autoinstall:
           > /etc/default/grub.d/99-local-quiet.cfg
       '
     - curtin in-target -- update-grub
-    - curtin in-target -- sh -c 'printf "%s\n" "vm.swappiness=15" > /etc/sysctl.d/60-swappiness.conf'
 
     - curtin in-target -- mkdir -p /etc/systemd/resolved.conf.d
     - |

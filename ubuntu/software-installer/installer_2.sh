@@ -37,6 +37,7 @@ sudo nala install -y ./xdm-app.deb
 rm -f ./xdm-app.deb
 
 nix run github:nix-community/home-manager/release-26.05 -- switch # WARN: upgrade
+sudo usermod --append --groups dialout "$USER" # tio
 
 # Kanata (home-mngr) setup
 sudo groupadd --force uinput
@@ -45,7 +46,6 @@ echo 'KERNEL=="uinput", MODE="0660", GROUP="uinput", OPTIONS+="static_node=uinpu
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 sudo usermod --append --groups input,uinput "$USER"
-sudo usermod --append --groups dialout "$USER" # tio
 
 # Mise
 mise trust; mise install
@@ -116,7 +116,7 @@ sudo nala install --fix-broken -y
 
 # Clean up
 rm -f ~/{.bash*,.profile,.zshrc,.zcompdump,.zprofile}
-rm -rf ~/{.atuin,.mozilla}
+rm -rf ~/.mozilla
 find ~/.cache -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 
 read -r -p "Address all other open windows & Press Enter to reboot and consolidate the installation..."

@@ -145,13 +145,12 @@ ADDITIONAL_APPS_FLATPAK=(
     "org.videolan.VLC"
     "net.epson.epsonscan2"
     "net.ankiweb.Anki"
+    # "io.github.totoshko88.RustConn"
     # Project Management
     "org.gnome.World.PikaBackup"
     "com.rustdesk.RustDesk"
     # "org.ghidra_sre.Ghidra"
-    # "org.jitsi.jitsi-meet" # Jitsi-client
-    # System
-    # "io.github.totoshko88.RustConn"
+    # "org.jitsi.jitsi-meet"
 )
 flatpak install --assumeyes flathub "${ADDITIONAL_APPS_FLATPAK[@]}"
 
