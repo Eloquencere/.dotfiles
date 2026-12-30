@@ -1,21 +1,20 @@
-{ config, pkgs, unstable, lib, username, ... }:
+{ config, lib, pkgs, unstable, username, ... }:
 {
   imports = [
     ./gnome.nix
   ];
 
+  nix.assumeXdg = true;
   programs.home-manager.enable = true;
   home = {
     stateVersion = "26.05";
     username = username;
     homeDirectory = "/home/${username}";
+    activation.homeManagerPrune = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run ${pkgs.nix}/bin/nix-env --profile "${config.xdg.stateHome}/nix/profiles/home-manager" --delete-generations +5
+    '';
   };
   news.display = "silent";
-
-  nix.assumeXdg = true;
-  home.activation.homeManagerPrune = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run ${pkgs.nix}/bin/nix-env --profile "${config.xdg.stateHome}/nix/profiles/home-manager" --delete-generations +5
-  '';
 
   # Nerd Fonts for terminal icons (Starship, etc.)
   fonts.fontconfig.enable = true;
@@ -45,10 +44,8 @@
     # mprocs pandoc
   ];
 
-  systemd.user.sessionVariables = {
-    EDITOR = "nvim";
-    FZF_DEFAULT_OPTS = "--ansi";
-    STARSHIP_CONFIG = "${config.xdg.configHome}/starship/starship.toml";
+  home.sessionVariables = {
+    EDITOR = "nvim"; VISUAL = "nvim";
     ATUIN_HOME = "${config.xdg.dataHome}/atuin";
     ATUIN_CONFIG_DIR = "${config.xdg.configHome}/atuin";
     LEDGER_FILE = "${config.xdg.userDirs.documents}/Obsidian/Finances/finances.journal";

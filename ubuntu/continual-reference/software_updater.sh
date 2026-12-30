@@ -1,21 +1,23 @@
 #!/usr/bin/env bash
 
-cd "$(dirname "${BASH_SOURCE[0]}")" || exit # change directory to script location
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  printf 'You must run: source %s\n' "${BASH_SOURCE[0]}" >&2
+  exit 1
+fi
 
 sudo sh -c "nala full-upgrade -y; nala autoremove --purge -y; nala clean"
 sudo snap refresh
 app-manager --update-all
 flatpak update --assumeyes; flatpak uninstall --unused --delete-data --assumeyes
 
-hm_flake="$XDG_CONFIG_HOME/home-manager"
-nix flake update nixpkgs nixpkgs-unstable --flake "$hm_flake"
-home-manager switch --flake "$hm_flake"
+nix flake update nixpkgs nixpkgs-unstable --flake "$XDG_CONFIG_HOME/home-manager"
+home-manager switch
 nix-collect-garbage
 
 mise upgrade && mise cache clear && mise prune -y
 pip install --upgrade pip && pip cache purge
 zinit self-update && zinit update --all
-zsh -f -c 'zcompile ~/.cache/zinit/.zcompdump'
+zsh -f -c "zcompile $XDG_CACHE_HOME/zinit/.zcompdump"
 
 hermes update --yes
 hex check-for-updates

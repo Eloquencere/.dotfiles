@@ -6,9 +6,9 @@ setopt no_flow_control
 setopt hist_ignore_all_dups
 setopt interactive_comments
 
-# (zsh -c) doesn't need completions starship etc
+# (zsh -c) doesn't need completions, starship etc
 if [[ -z $ZSH_EXECUTION_STRING ]]; then
-    export ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
+    ZINIT_HOME="$XDG_DATA_HOME/zinit/zinit.git"
     if [[ ! -d $ZINIT_HOME ]]; then
         git clone https://github.com/zdharma-continuum/zinit.git $ZINIT_HOME
     fi
