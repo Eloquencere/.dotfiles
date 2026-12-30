@@ -59,11 +59,13 @@ if [[ -z $ZSH_EXECUTION_STRING ]]; then
         local fd="$1"
         zle -F "$fd"
         exec {fd}<&-
+        __starship_transient_init
         eval "$(atuin init zsh --disable-ctrl-r --disable-up-arrow)"
         eval "$(mise activate zsh)"
     }
     autoload -Uz add-zsh-hook
     add-zsh-hook precmd __lazy_shell_tools
+    source "$ZDOTDIR/transient_prompt.zsh"
 fi
 
 source "$ZDOTDIR/zsh-aliases.zsh"

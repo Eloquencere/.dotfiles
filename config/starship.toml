@@ -133,3 +133,7 @@ denied_msg = 'x'
 loaded_msg = '+'
 unloaded_msg = '-'
 disabled = false # the direnv module ships disabled, so this line is required
+
+# Collapsed prompt for finished commands; edit here to change it.
+[profiles]
+transient = "$character"
