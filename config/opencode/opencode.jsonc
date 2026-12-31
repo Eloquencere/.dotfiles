@@ -5,7 +5,6 @@
     "provider": "random"
   },
   "permissions": [
-    { "action": "shell", "resource": "git push *", "effect": "deny" },
     { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
   ],
   "mcp": {

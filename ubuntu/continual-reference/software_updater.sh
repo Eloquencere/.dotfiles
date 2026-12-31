@@ -9,22 +9,21 @@ sudo sh -c "nala full-upgrade -y; nala autoremove --purge -y; nala clean"
 sudo snap refresh
 app-manager --update-all
 flatpak update --assumeyes; flatpak uninstall --unused --delete-data --assumeyes
+mise upgrade && mise cache clear && mise prune -y
 
 nix flake update nixpkgs nixpkgs-unstable --flake "$XDG_CONFIG_HOME/home-manager"
 home-manager switch
 nix-collect-garbage
 
-mise upgrade && mise cache clear && mise prune -y
 pip install --upgrade pip && pip cache purge
 zinit self-update && zinit update --all
 zsh -f -c "zcompile $XDG_CACHE_HOME/zinit/.zcompdump"
+nvim --headless "+Lazy! sync" +qa && nvim --headless "+MasonToolsUpdateSync" +qa
 
 hermes update --yes
 hex check-for-updates
 
-sudo journalctl --vacuum-time=7d
-
-echo "Update Lazy plugins & Mason, restart your machine"
+sudo journalctl --vacuum-time=10d
 
 
 # # Run manually

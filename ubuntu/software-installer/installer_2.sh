@@ -104,10 +104,10 @@ sudo snap remove --purge "${BLOAT_SNAP[@]}"
 sudo nala purge -y "${BLOAT_SNAP[@]}"
 
 BLOAT_APT=(
-    "ed" "nano"
+    "nano" "libreoffice*"
     "ptyxis" "deja-dup" "seahorse" "shotwell" "showtime" "file-roller"
     "rhythmbox" "orca" "info" "simple-scan" "transmission-gtk"
-    "libreoffice*" "gnome-calculator"
+    "gnome-calculator"
 )
 sudo nala purge -y "${BLOAT_APT[@]}"
 
@@ -128,4 +128,3 @@ sudo shutdown --reboot now
 # ~/.config/emacs/bin/doom install
 # echo '# Doom Emacs
 # export PATH=$XDG_CONFIG_HOME/emacs/bin:$PATH' >> ~/.zprofile
-
