@@ -76,10 +76,6 @@ sudo nala install --update -y zotero
 sudo add-apt-repository -y ppa:jdxcode/mise
 sudo nala install -y mise
 
-# tailscale
-curl -fsSL https://tailscale.com/install.sh | sh
-
-
 APPS_APT=(
     "gdb" "valgrind" "strace" # C-compiler
     "vulkan-tools" "ffmpeg"
@@ -94,6 +90,13 @@ sudo ufw --force enable
 mkdir -p "$HOME/Transfers/GSConnect"
 sudo ufw allow 1714:1764/tcp
 sudo ufw allow 1714:1764/udp
+
+# tailscale
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+sudo tailscale set --operator="$USER"
+sudo ufw status verbose
+sudo ufw allow in on tailscale0
 
 # EDA tools
 sudo snap install logisim-evolution-snapcraft

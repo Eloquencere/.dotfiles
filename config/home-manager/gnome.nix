@@ -159,6 +159,7 @@ in
         custom-keybindings = [
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
         ];
       };
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
@@ -170,6 +171,11 @@ in
         name = "ghostty";
         command = "ghostty";
         binding = "<Alt><Shift>w";
+      };
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {
+        name = "Switchblade";
+        command = "switchblade --toggle";
+        binding = "<Control>space";
       };
 
       "org/gnome/desktop/search-providers" = {
@@ -212,7 +218,7 @@ in
         "net.epson.epsonscan2.desktop"
         "io.github.Qalculate.desktop"
         "be.alexandervanhee.gradia.desktop"
-        "org.gnome.Papers.desktop"
+        "anomaly.darkline.desktop"
         "org.gnome.Loupe.desktop"
         "anomaly.hex.desktop"
       ];

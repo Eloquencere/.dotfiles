@@ -84,6 +84,7 @@ autoinstall:
     - python3-nautilus
     - wl-clipboard
     - xclip
+    - vim-tiny
     - zsh
     - git
     - stow

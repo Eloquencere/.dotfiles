@@ -16,7 +16,7 @@
     "mode": "off"
   },
   "cursor": {
-    "style": "block",
+    "style": "line",
     "blinking": false
   },
   "animations": true

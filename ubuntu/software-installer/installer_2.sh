@@ -57,6 +57,16 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --skip-
 curl -fsSL https://anoma.ly/hex/install-linux.sh | sh
 hex
 
+# Switchblade
+curl -fLo ~/.local/bin/switchblade https://anoma.ly/release/switchblade/desktop/stable/linux-x64
+chmod +x ~/.local/bin/switchblade
+switchblade opencode-url set "http://$(tailscale ip -4):49374"
+switchblade opencode-password "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["password"])' "${XDG_STATE_HOME:-$HOME/.local/state}/opencode/service.json")"
+
+# Darkline pdf reader
+curl -fsSL https://anoma.ly/release/darkline/cli/stable/install-sh | sh
+xdg-mime default anomaly.darkline.desktop application/pdf
+
 # Improving nautilus
 xdg-mime default org.gnome.TextEditor.desktop text/markdown
 touch ~/Templates/file
@@ -104,9 +114,9 @@ sudo snap remove --purge "${BLOAT_SNAP[@]}"
 sudo nala purge -y "${BLOAT_SNAP[@]}"
 
 BLOAT_APT=(
-    "nano" "libreoffice*"
+    "vim-common" "nano" "libreoffice*"
     "ptyxis" "deja-dup" "seahorse" "shotwell" "showtime" "file-roller"
-    "rhythmbox" "orca" "info" "simple-scan" "transmission-gtk"
+    "papers" "rhythmbox" "orca" "info" "simple-scan" "transmission-gtk"
     "gnome-calculator"
 )
 sudo nala purge -y "${BLOAT_APT[@]}"

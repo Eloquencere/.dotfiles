@@ -22,6 +22,7 @@ nvim --headless "+Lazy! sync" +qa && nvim --headless "+MasonToolsUpdateSync" +qa
 
 hermes update --yes
 hex check-for-updates
+# curl -fsSL https://anoma.ly/release/darkline/cli/stable/install-sh | sh
 
 sudo journalctl --vacuum-time=10d
 

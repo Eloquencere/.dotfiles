@@ -1,0 +1,8 @@
+# switchblade-overrides v2
+X	cmd:update_check
+X	setting:check_updates
+Z	large
+O	http://100.78.43.16:49374
+OE	1
+F	0
+W	1
